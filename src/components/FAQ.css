@@ -1,3 +1,4 @@
+/* FAQ section — white background, two-column layout */
 .faq {
   background-color: var(--color-white);
 }
@@ -19,18 +20,23 @@
   flex: 1;
 }
 
+/* FAQ label — Inter 600, #1c3d2d, uppercase, tracked */
 .faq-header h2 {
-  font-size: 32px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
   color: var(--color-primary-green);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
 
+/* Intro text — Libre Baskerville, #b3b3b3, large */
 .faq-header p {
   font-family: var(--font-serif);
   font-size: 24px;
-  line-height: 1.5;
+  font-weight: 400;
+  line-height: 1.55;
   color: var(--color-gray-medium);
 }
 
@@ -40,6 +46,7 @@
   flex-direction: column;
 }
 
+/* FAQ item row — separated by #ebebeb borders */
 .faq-item {
   border-bottom: 1px solid var(--color-gray-light);
 }
@@ -48,21 +55,24 @@
   border-top: 1px solid var(--color-gray-light);
 }
 
+/* Question button — Inter 500, #2b2822, full width */
 .faq-question {
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 30px 0;
+  padding: 28px 0;
   background: none;
   border: none;
   font-family: var(--font-sans);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 500;
   color: var(--color-text-dark);
   text-align: left;
   cursor: pointer;
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
+  gap: 16px;
+  line-height: 1.4;
 }
 
 .faq-question:hover,
@@ -74,10 +84,12 @@
   overflow: hidden;
 }
 
+/* Answer — Libre Baskerville, #b3b3b3 */
 .faq-answer {
-  padding-bottom: 30px;
+  padding-bottom: 28px;
   font-family: var(--font-serif);
   font-size: 16px;
-  line-height: 1.6;
+  font-weight: 400;
+  line-height: 1.65;
   color: var(--color-gray-medium);
 }

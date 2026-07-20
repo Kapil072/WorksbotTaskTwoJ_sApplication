@@ -1,24 +1,33 @@
+/* Wine & Dine — white background */
 .wine-dine {
   background-color: var(--color-white);
 }
 
 .wine-dine-header {
-  margin-bottom: 80px;
+  margin-bottom: 72px;
   text-align: center;
 }
 
+/* Section title — Libre Baskerville, #1c3d2d, uppercase */
 .wine-dine-header h2 {
-  font-size: 48px;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
   color: var(--color-primary-green);
   margin-bottom: 24px;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
+/* Description — Inter, #2b2822 */
 .wine-dine-desc {
-  font-size: 18px;
-  line-height: 1.6;
-  max-width: 700px;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 680px;
   margin: 0 auto;
   color: var(--color-text-dark);
+  font-weight: 400;
 }
 
 .wine-dine-grid {
@@ -31,14 +40,15 @@
 @media (min-width: 768px) {
   .wine-dine-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    gap: 32px;
   }
 }
 
 .wine-dine-img-wrapper {
   position: relative;
-  height: 500px;
-  border-radius: 4px;
+  height: 480px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
   margin-bottom: 24px;
 }
 
@@ -46,24 +56,40 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.6s ease;
 }
 
+.wine-dine-img-wrapper:hover img {
+  transform: scale(1.03);
+}
+
+/* Section card title — Libre Baskerville, #1c3d2d */
 .wine-dine-info h3 {
-  font-size: 28px;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 400;
   color: var(--color-primary-green);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
 }
 
+/* Card description — Inter, #b3b3b3 */
 .wine-dine-info p {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--color-gray-medium);
   margin-bottom: 20px;
 }
 
+/* Footer quote — Libre Baskerville italic, #1c3d2d */
 .wine-dine-footer {
   max-width: 800px;
   margin: 0 auto;
   font-family: var(--font-serif);
   font-size: 20px;
-  line-height: 1.6;
+  font-style: italic;
+  line-height: 1.65;
   color: var(--color-primary-green);
+  text-align: center;
 }

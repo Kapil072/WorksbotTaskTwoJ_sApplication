@@ -1,26 +1,42 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Manrope:wght@500;700&display=swap');
 
 :root {
-  --color-white: #ffffff;
-  --color-black: #000000;
-  --color-text-dark: #222222;
+  /* Exact color tokens from the Framer site */
+  --color-white: #fff;
+  --color-black: #000;
+  --color-dark: #222;
+  --color-text-dark: #2b2822;
   --color-gray-light: #ebebeb;
   --color-gray-medium: #b3b3b3;
   --color-gray-lighter: #f2f2f2;
   --color-primary-green: #1c3d2d;
-  --color-accent-brown: #a8815c; /* Typically found in luxury templates */
 
-  --font-serif: 'Libre Baskerville', serif;
-  --font-sans: 'Inter', sans-serif;
-  --font-manrope: 'Manrope', sans-serif;
-  
+  /* Typography */
+  --font-serif: 'Libre Baskerville', 'Times New Roman', serif;
+  --font-sans: 'Inter', Arial, sans-serif;
+  --font-manrope: 'Manrope', Arial, sans-serif;
+
+  /* Layout */
   --max-width: 1200px;
+
+  /* Border radius tokens from Framer site */
+  --radius-pill: 30px;
+  --radius-card: 24px;
+  --radius-input: 11px;
+  --radius-small: 10px;
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  -webkit-font-smoothing: inherit;
+}
+
+html, body {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
@@ -30,12 +46,19 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.2em;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
   font-weight: 400;
   line-height: 1.2;
+  margin: 0;
+}
+
+p {
+  margin: 0;
 }
 
 a {
@@ -45,6 +68,8 @@ a {
 
 ul {
   list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 img {
@@ -55,7 +80,13 @@ img {
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 40px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
 }
 
 /* Common Layout Utilities */
@@ -93,7 +124,11 @@ img {
   }
 }
 
-/* Specific component overrides */
+.text-center {
+  text-align: center;
+}
+
+/* Button styles matching Framer site pill shape */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -106,7 +141,7 @@ img {
   font-size: 14px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  border-radius: 4px;
+  border-radius: var(--radius-pill);
   transition: all 0.3s ease;
   cursor: pointer;
   border: none;

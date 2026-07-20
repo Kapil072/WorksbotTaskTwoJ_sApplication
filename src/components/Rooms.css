@@ -1,25 +1,33 @@
+/* Rooms — white background */
 .rooms {
   background-color: var(--color-white);
 }
 
 .rooms-header {
-  margin-bottom: 80px;
+  margin-bottom: 72px;
   text-align: center;
 }
 
+/* Section title — Libre Baskerville, #1c3d2d, uppercase */
 .rooms-header h2 {
-  font-size: 48px;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
   color: var(--color-primary-green);
   margin-bottom: 24px;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
+/* Subtitle — Libre Baskerville, #b3b3b3 */
 .rooms-header p {
   font-family: var(--font-serif);
   font-size: 20px;
+  font-weight: 400;
+  font-style: italic;
   line-height: 1.6;
-  max-width: 800px;
+  max-width: 760px;
   margin: 0 auto;
   color: var(--color-gray-medium);
 }
@@ -33,7 +41,7 @@
 @media (min-width: 768px) {
   .rooms-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 60px 40px;
+    gap: 48px 32px;
   }
 }
 
@@ -42,10 +50,12 @@
   flex-direction: column;
 }
 
+/* Room image — 30px border-radius (from Framer border-radius: 30px ×14) */
 .room-img-wrapper {
   position: relative;
-  height: 500px;
-  border-radius: 4px;
+  height: 480px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
   margin-bottom: 24px;
 }
 
@@ -53,20 +63,34 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.6s ease;
 }
 
+.room-img-wrapper:hover img {
+  transform: scale(1.03);
+}
+
+/* Room name — Libre Baskerville, #1c3d2d */
 .room-info h3 {
-  font-size: 28px;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 400;
   color: var(--color-primary-green);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
 }
 
+/* Room description — Inter, #b3b3b3 */
 .room-info p {
-  color: var(--color-gray-medium);
-  margin-bottom: 24px;
+  font-family: var(--font-sans);
+  font-size: 15px;
   line-height: 1.6;
+  color: var(--color-gray-medium);
+  margin-bottom: 20px;
+  font-weight: 400;
 }
 
+/* Italic type label — Libre Baskerville italic, #b3b3b3 */
 .room-subtitle {
   font-family: var(--font-serif);
   font-size: 14px;

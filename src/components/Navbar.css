@@ -1,23 +1,25 @@
+/* Navbar — fixed, transparent until scrolled */
 .navbar {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 100;
-  padding: 30px 0;
+  padding: 28px 0;
   transition: all 0.4s ease;
   background-color: transparent;
 }
 
 .navbar.scrolled {
-  padding: 20px 0;
-  background-color: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid rgba(0,0,0,0.05);
+  padding: 18px 0;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-gray-light);
 }
 
 .navbar.scrolled .navbar-logo-text {
-  color: var(--color-black);
+  color: var(--color-text-dark);
 }
 
 .navbar.scrolled .navbar-logo-icon {
@@ -27,67 +29,78 @@
 .navbar-logo-container {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  text-decoration: none;
 }
 
 .navbar-logo-icon {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
   transition: filter 0.4s ease;
 }
 
+/* Logo text — Inter 500, white on hero */
 .navbar-logo-text {
   font-family: var(--font-sans);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 500;
   color: var(--color-white);
+  letter-spacing: 0.01em;
   transition: color 0.4s ease;
 }
 
 .navbar-action-group {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
+/* Reserve icon pill — white glass, border-radius 30px (from Framer tokens) */
 .reserve-icon-btn {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--color-black);
   border: none;
   cursor: pointer;
-  transition: transform 0.3s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  text-decoration: none;
 }
 
 .reserve-icon-btn:hover {
   transform: scale(1.05);
+  background-color: rgba(255, 255, 255, 1);
 }
 
+/* Menu pill — white glass, border-radius 30px */
 .menu-pill-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 24px;
+  padding: 0 22px;
   height: 44px;
-  border-radius: 22px;
-  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--color-black);
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
   border: none;
   cursor: pointer;
-  transition: transform 0.3s ease;
+  letter-spacing: 0.01em;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .menu-pill-btn:hover {
   transform: scale(1.05);
+  background-color: rgba(255, 255, 255, 1);
 }

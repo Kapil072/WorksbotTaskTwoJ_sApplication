@@ -1,7 +1,8 @@
+/* Footer — dark green #1c3d2d (matching Framer's #1c3d2d token), off-white text */
 .footer {
-  background-color: #213c31; /* Deep forest green */
-  color: #f7f6f2; /* Off-white */
-  padding: 100px 0 0 0; /* Huge padding top */
+  background-color: var(--color-primary-green);
+  color: #f2f2f2;
+  padding: 100px 0 0 0;
   overflow: hidden;
 }
 
@@ -24,12 +25,13 @@
   max-width: 500px;
 }
 
+/* Statement — Libre Baskerville, #f2f2f2 off-white */
 .footer-statement {
   font-family: var(--font-serif);
   font-size: 28px;
-  line-height: 1.4;
   font-weight: 400;
-  color: #f7f6f2;
+  line-height: 1.45;
+  color: #f2f2f2;
 }
 
 .footer-right {
@@ -37,7 +39,7 @@
   display: flex;
   flex-direction: column;
   gap: 40px;
-  max-width: 400px;
+  max-width: 380px;
 }
 
 .footer-links-grid {
@@ -51,38 +53,44 @@
   gap: 12px;
 }
 
+/* Nav links — Inter 400, faded green-grey */
 .footer-nav a {
   font-family: var(--font-sans);
   font-size: 14px;
-  color: #aebdb4; /* Faded green/grey */
+  font-weight: 400;
+  color: rgba(242, 242, 242, 0.6);
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
+  letter-spacing: 0.01em;
 }
 
 .footer-nav a:hover {
-  color: #ffffff;
+  color: #f2f2f2;
 }
 
 .footer-contact {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
-.footer-contact p, .footer-contact a {
+/* Contact info — Inter 400, faded */
+.footer-contact p,
+.footer-contact a {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font-family: var(--font-sans);
   font-size: 14px;
-  color: #aebdb4;
+  font-weight: 400;
+  color: rgba(242, 242, 242, 0.6);
   text-decoration: none;
   margin: 0;
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
 }
 
 .footer-contact a:hover {
-  color: #ffffff;
+  color: #f2f2f2;
 }
 
 .footer-bottom {
@@ -93,12 +101,13 @@
   margin: 0;
 }
 
+/* Massive HOTELLIA wordmark — Libre Baskerville, #f2f2f2, 15vw */
 .footer-logo {
   font-family: var(--font-serif);
-  font-size: 15vw; /* Scales massively with viewport width */
-  line-height: 0.8;
-  color: #f7f6f2;
+  font-size: 15vw;
+  line-height: 0.82;
+  color: #f2f2f2;
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  margin-bottom: -1vw; /* Push to the very bottom edge */
+  margin-bottom: -1vw;
 }

@@ -1,3 +1,4 @@
+/* Reviews — light gray #f2f2f2, scrolling marquee */
 .reviews {
   background-color: var(--color-gray-lighter);
   padding-bottom: 80px;
@@ -6,21 +7,27 @@
 
 .reviews-header {
   margin-bottom: 60px;
+  text-align: center;
 }
 
+/* Title — Libre Baskerville, #1c3d2d, uppercase */
 .reviews-header h2 {
-  font-size: 32px;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 400;
   color: var(--color-primary-green);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
 }
 
+/* Subtitle — Libre Baskerville italic, #b3b3b3 */
 .reviews-header p {
   font-family: var(--font-serif);
   font-size: 20px;
+  font-style: italic;
   line-height: 1.6;
-  max-width: 600px;
+  max-width: 560px;
   margin: 0 auto;
   color: var(--color-gray-medium);
 }
@@ -46,23 +53,27 @@
   align-items: center;
   text-align: center;
   width: 800px;
-  margin-right: 150px;
-  white-space: normal; /* Allow text to wrap inside the card */
+  margin-right: 120px;
+  white-space: normal;
 }
 
+/* Quote — Libre Baskerville, #2b2822, large */
 .review-card blockquote {
   font-family: var(--font-serif);
   font-size: 28px;
+  font-weight: 400;
+  font-style: italic;
   line-height: 1.6;
   color: var(--color-text-dark);
-  margin: 0 0 32px 0;
+  margin: 0 0 28px 0;
 }
 
+/* Author — Inter 600, #1c3d2d, uppercase, tracking */
 .review-author {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--color-primary-green);
-  font-weight: 600;
 }

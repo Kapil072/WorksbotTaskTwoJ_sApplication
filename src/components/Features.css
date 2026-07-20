@@ -1,6 +1,6 @@
+/* Features — light gray #f2f2f2 background, sticky scroll stack */
 .features {
   background-color: var(--color-gray-lighter);
-  /* Needs extra padding at the bottom so the last sticky card has room to be scrolled past */
   padding-bottom: 200px;
 }
 
@@ -9,19 +9,22 @@
   text-align: center;
 }
 
+/* Title — Libre Baskerville, #b3b3b3 gray (light, subdued) */
 .features-header h2 {
   font-family: var(--font-serif);
-  font-size: 48px;
-  color: var(--color-gray-medium); /* Match the screenshot's lighter gray title */
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
+  color: var(--color-gray-medium);
   text-transform: uppercase;
+  letter-spacing: -0.01em;
   margin-bottom: 24px;
 }
 
 .features-header p {
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.6;
-  max-width: 600px;
+  line-height: 1.65;
+  max-width: 580px;
   margin: 0 auto;
   color: var(--color-text-dark);
 }
@@ -29,48 +32,52 @@
 .features-stack-container {
   display: flex;
   flex-direction: column;
-  /* Massive gap so they scroll up over one another */
-  gap: 150px; 
+  gap: 150px;
 }
 
 .feature-card-wrapper {
-  /* Position sticky enables the stacking effect */
   position: sticky;
-  /* Top offset so it sticks nicely under the navbar */
   top: 120px;
-  /* We use motion styles to handle scale/opacity, but ensure origin is center */
   transform-origin: top center;
 }
 
+/* Card — white, 30px radius (from Framer border-radius tokens), subtle shadow */
 .feature-card {
   display: flex;
   flex-direction: column;
   background-color: var(--color-white);
   padding: 40px;
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.05); /* Slight top shadow for depth when stacking */
+  border-radius: var(--radius-pill);
+  box-shadow: 0px 0.6px 1.6px -1.5px rgba(0, 0, 0, 0.17),
+              0px 2.3px 5.95px -3px rgba(0, 0, 0, 0.14),
+              0px 10px 26px -4.5px rgba(0, 0, 0, 0.02);
   gap: 30px;
 }
 
 @media (min-width: 992px) {
   .feature-card {
     flex-direction: row;
-    align-items: flex-start; /* Align everything to top */
+    align-items: flex-start;
     justify-content: space-between;
     gap: 40px;
   }
 }
 
 .feature-title-col {
-  width: 200px; /* Fixed width for title */
+  width: 200px;
   flex-shrink: 0;
 }
 
+/* Card title — Libre Baskerville, #2b2822, uppercase */
 .feature-title-col h4 {
   font-family: var(--font-serif);
   font-size: 20px;
+  font-weight: 400;
   color: var(--color-text-dark);
   text-transform: uppercase;
   margin: 0;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
 }
 
 .feature-image-col {
@@ -81,22 +88,24 @@
 
 .feature-image-col img {
   width: 100%;
-  max-width: 400px; /* Constrain the image size */
-  height: 280px; /* Set a reasonable fixed height */
+  max-width: 400px;
+  height: 280px;
   object-fit: cover;
   display: block;
-  border-radius: 4px;
+  border-radius: var(--radius-pill);
 }
 
 .feature-desc-col {
-  width: 300px; /* Fixed width for description to match screenshot */
+  width: 300px;
   flex-shrink: 0;
 }
 
+/* Description — Inter, #2b2822 */
 .feature-desc-col p {
   font-family: var(--font-sans);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--color-text-dark);
+  font-weight: 400;
   margin: 0;
 }

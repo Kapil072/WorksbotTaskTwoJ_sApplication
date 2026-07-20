@@ -1,7 +1,8 @@
+/* Marquee — white bg, top/bottom borders, scrolling text */
 .marquee-container {
   overflow: hidden;
   background-color: var(--color-white);
-  padding: 40px 0;
+  padding: 32px 0;
   border-bottom: 1px solid var(--color-gray-light);
   border-top: 1px solid var(--color-gray-light);
   display: flex;
@@ -21,21 +22,25 @@
 .marquee-item {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin-right: 60px;
   font-family: var(--font-sans);
 }
 
+/* Green uppercase bold labels — Inter 600 */
 .marquee-item strong {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--color-primary-green);
 }
 
+/* Italic serif subtitle — #b3b3b3 */
 .marquee-sub {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--color-gray-medium);
   font-style: italic;
   font-family: var(--font-serif);
+  font-weight: 400;
 }
