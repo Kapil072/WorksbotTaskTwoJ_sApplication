@@ -1,5 +1,7 @@
+"use client";
+
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from "next/link";
 import { Phone, AtSign } from 'lucide-react';
 import './Footer.css';
 
@@ -17,16 +19,16 @@ const Footer = () => {
           <div className="footer-right">
             <div className="footer-links-grid">
               <div className="footer-nav">
-                <Link to="/">Home</Link>
+                <Link href="/">Home</Link>
                 <a href="/#rooms">Rooms</a>
                 <a href="/#dining">Wine & Dine</a>
                 <a href="/#gallery">Gallery</a>
-                <Link to="/reserve">Reserve</Link>
+                <Link href="/reserve">Reserve</Link>
               </div>
               <div className="footer-nav">
-                <Link to="/privacy">Privacy Policy</Link>
-                <Link to="/terms">Terms & Conditions</Link>
-                <Link to="/404">404</Link>
+                <Link href="/privacy">Privacy Policy</Link>
+                <Link href="/terms">Terms & Conditions</Link>
+                <Link href="/404">404</Link>
               </div>
             </div>
             

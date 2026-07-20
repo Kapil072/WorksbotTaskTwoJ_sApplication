@@ -1,9 +1,11 @@
+"use client";
+
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import FAQ from '../components/FAQ';
-import './Reserve.css';
+import FAQ from '../../components/FAQ';
+import './reserve.css';
 
-const Reserve = () => {
+export default function Reserve() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -94,6 +96,4 @@ const Reserve = () => {
       <FAQ />
     </motion.div>
   );
-};
-
-export default Reserve;
+}

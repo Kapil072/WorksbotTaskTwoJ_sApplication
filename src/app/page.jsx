@@ -1,4 +1,7 @@
+"use client";
+
 import React from 'react';
+import { motion } from 'framer-motion';
 import Hero from '../components/Hero';
 import Marquee from '../components/Marquee';
 import WineDine from '../components/WineDine';
@@ -8,9 +11,8 @@ import Offers from '../components/Offers';
 import Reviews from '../components/Reviews';
 import Letter from '../components/Letter';
 import FAQ from '../components/FAQ';
-import { motion } from 'framer-motion';
 
-const Home = () => {
+export default function Home() {
   return (
     <motion.div 
       className="home-page"
@@ -30,6 +32,4 @@ const Home = () => {
       <FAQ />
     </motion.div>
   );
-};
-
-export default Home;
+}
