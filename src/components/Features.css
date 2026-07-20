@@ -1,0 +1,102 @@
+.features {
+  background-color: var(--color-gray-lighter);
+  /* Needs extra padding at the bottom so the last sticky card has room to be scrolled past */
+  padding-bottom: 200px;
+}
+
+.features-header {
+  margin-bottom: 80px;
+  text-align: center;
+}
+
+.features-header h2 {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  color: var(--color-gray-medium); /* Match the screenshot's lighter gray title */
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.features-header p {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--color-text-dark);
+}
+
+.features-stack-container {
+  display: flex;
+  flex-direction: column;
+  /* Massive gap so they scroll up over one another */
+  gap: 150px; 
+}
+
+.feature-card-wrapper {
+  /* Position sticky enables the stacking effect */
+  position: sticky;
+  /* Top offset so it sticks nicely under the navbar */
+  top: 120px;
+  /* We use motion styles to handle scale/opacity, but ensure origin is center */
+  transform-origin: top center;
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-white);
+  padding: 40px;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.05); /* Slight top shadow for depth when stacking */
+  gap: 30px;
+}
+
+@media (min-width: 992px) {
+  .feature-card {
+    flex-direction: row;
+    align-items: flex-start; /* Align everything to top */
+    justify-content: space-between;
+    gap: 40px;
+  }
+}
+
+.feature-title-col {
+  width: 200px; /* Fixed width for title */
+  flex-shrink: 0;
+}
+
+.feature-title-col h4 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--color-text-dark);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.feature-image-col {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.feature-image-col img {
+  width: 100%;
+  max-width: 400px; /* Constrain the image size */
+  height: 280px; /* Set a reasonable fixed height */
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+}
+
+.feature-desc-col {
+  width: 300px; /* Fixed width for description to match screenshot */
+  flex-shrink: 0;
+}
+
+.feature-desc-col p {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-dark);
+  margin: 0;
+}

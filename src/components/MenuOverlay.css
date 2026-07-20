@@ -1,0 +1,85 @@
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  /* Dark green semi-transparent with heavy blur */
+  background-color: rgba(33, 60, 49, 0.7); 
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-header {
+  padding: 30px 0;
+  width: 100%;
+}
+
+.menu-logo-icon {
+  filter: invert(1);
+}
+
+.menu-logo-text {
+  color: var(--color-white);
+}
+
+.menu-reserve-btn,
+.menu-close-btn {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--color-black);
+}
+
+.menu-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu-nav-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.menu-link {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  color: var(--color-white);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: opacity 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  .menu-link {
+    font-size: 56px;
+  }
+}
+
+.menu-link:hover {
+  opacity: 0.7;
+}
+
+.menu-footer {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  opacity: 0.2;
+}
+
+.menu-logo-massive {
+  font-family: var(--font-serif);
+  font-size: 20vw;
+  line-height: 0.75;
+  color: var(--color-white);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: -2vw;
+}

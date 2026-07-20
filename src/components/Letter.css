@@ -1,0 +1,45 @@
+.letter {
+  background-color: var(--color-gray-lighter);
+}
+
+.letter-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 80px 40px;
+  background-color: var(--color-white);
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+}
+
+.letter-greeting {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-primary-green);
+  margin-bottom: 32px;
+}
+
+.letter-body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--color-text-dark);
+  margin-bottom: 40px;
+}
+
+.letter-body p {
+  margin-bottom: 24px;
+}
+
+.letter-body p:last-child {
+  margin-bottom: 0;
+}
+
+.letter-signature {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-primary-green);
+  font-style: italic;
+}

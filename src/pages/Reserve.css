@@ -1,0 +1,139 @@
+.reserve-page {
+  width: 100%;
+}
+
+.reserve-hero {
+  background-color: var(--color-primary-green);
+  padding: 180px 0 100px 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.reserve-title {
+  font-family: var(--font-serif);
+  font-size: 15vw;
+  line-height: 0.8;
+  color: #f7f6f2;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.reserve-form-section {
+  background-color: var(--color-gray-lighter);
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.reserve-form-header {
+  margin-bottom: 60px;
+}
+
+.reserve-form-header h2 {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  color: var(--color-text-dark);
+  margin-bottom: 24px;
+}
+
+.reserve-form-header p {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--color-gray-medium);
+}
+
+.reserve-form-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.reserve-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .form-row {
+    flex-direction: row;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+}
+
+.form-group label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-text-dark);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 16px 20px;
+  border: none;
+  background-color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--color-gray-medium);
+  outline: none;
+  transition: box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper::after {
+  content: 'v';
+  font-family: sans-serif;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0.6);
+  color: var(--color-gray-medium);
+  pointer-events: none;
+}
+
+.form-group select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+}
+
+.reserve-submit-btn {
+  width: 100%;
+  padding: 18px;
+  margin-top: 16px;
+  background-color: var(--color-gray-medium);
+  color: var(--color-white);
+  border: none;
+  border-radius: 40px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.reserve-submit-btn:hover {
+  opacity: 0.8;
+}

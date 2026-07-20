@@ -1,0 +1,68 @@
+.reviews {
+  background-color: var(--color-gray-lighter);
+  padding-bottom: 80px;
+  overflow: hidden;
+}
+
+.reviews-header {
+  margin-bottom: 60px;
+}
+
+.reviews-header h2 {
+  font-size: 32px;
+  color: var(--color-primary-green);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 24px;
+}
+
+.reviews-header p {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--color-gray-medium);
+}
+
+.reviews-marquee-container {
+  display: flex;
+  white-space: nowrap;
+  padding: 40px 0;
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.reviews-marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+.review-card {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 800px;
+  margin-right: 150px;
+  white-space: normal; /* Allow text to wrap inside the card */
+}
+
+.review-card blockquote {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 1.6;
+  color: var(--color-text-dark);
+  margin: 0 0 32px 0;
+}
+
+.review-author {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-primary-green);
+  font-weight: 600;
+}

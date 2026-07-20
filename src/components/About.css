@@ -1,0 +1,33 @@
+.about {
+  background-color: var(--color-white);
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-content h2 {
+  font-size: 40px;
+  margin-bottom: 24px;
+  color: var(--color-primary-green);
+}
+
+.about-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--color-text-dark);
+  margin-bottom: 24px;
+}
+
+.about-content .btn {
+  align-self: flex-start;
+  margin-top: 16px;
+}

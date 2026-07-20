@@ -1,0 +1,126 @@
+.offers {
+  background-color: var(--color-gray-lighter);
+  padding-bottom: 200px;
+}
+
+.offers-header {
+  margin-bottom: 80px;
+  text-align: center;
+}
+
+.offers-header h2 {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  color: var(--color-gray-medium);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.offers-header p {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--color-text-dark);
+}
+
+.offers-stack-container {
+  display: flex;
+  flex-direction: column;
+  gap: 150px; 
+}
+
+.offer-card-wrapper {
+  position: sticky;
+  top: 120px;
+  transform-origin: top center;
+}
+
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-white);
+  padding: 40px;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.05);
+  gap: 30px;
+}
+
+@media (min-width: 992px) {
+  .offer-card {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+  }
+}
+
+.offer-title-col {
+  width: 250px;
+  flex-shrink: 0;
+}
+
+.offer-title-col h4 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--color-text-dark);
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.offer-subtitle {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-gray-medium);
+  text-transform: none;
+  font-weight: normal;
+}
+
+.offer-image-col {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.offer-image-col img {
+  width: 100%;
+  max-width: 400px;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+}
+
+.offer-desc-col {
+  width: 300px;
+  flex-shrink: 0;
+}
+
+.offer-desc-col p {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-dark);
+  margin-bottom: 24px;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--color-primary-green);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0;
+  cursor: pointer;
+  border-bottom: 1px solid var(--color-primary-green);
+  padding-bottom: 4px;
+  transition: opacity 0.3s ease;
+}
+
+.btn-link:hover {
+  opacity: 0.7;
+}
