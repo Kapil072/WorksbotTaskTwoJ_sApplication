@@ -52,7 +52,7 @@
 .offer-body .pill-btn {
   margin-top: auto;
   align-self: flex-start;
-  padding-top: var(--sp-4);
+  padding-top: var(--sp-1);
 }
 
 .offer-media {
