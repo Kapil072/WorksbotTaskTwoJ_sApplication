@@ -1,104 +1,61 @@
 "use client";
-
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { useState } from 'react';
 import './FAQ.css';
 
-const faqData = [
+const FAQS = [
   {
-    question: "What time is check-in and check-out?",
-    answer: "Check-in is from 3:00 PM, and check-out is by 11:00 AM. If you need a late check-out, please contact our reception."
+    q: 'What time is check-in and check-out?',
+    a: 'Check-in begins at 3:00 PM and check-out is at 11:00 AM. Early check-in and late check-out can be arranged on request, subject to availability.',
   },
   {
-    question: "Do you offer airport transfers?",
-    answer: "Yes, we provide luxury airport transfers upon request. Please arrange this with our concierge at least 24 hours prior to your arrival."
+    q: 'Do you offer airport transfers?',
+    a: 'Yes. Our concierge can arrange private transfers from the airport. Please share your flight details at least 24 hours before arrival.',
   },
   {
-    question: "Is breakfast included in the stay?",
-    answer: "Breakfast is included in select room rates. You can also choose to add our premium breakfast buffet to any reservation."
+    q: 'Is breakfast included in the stay?',
+    a: 'Breakfast is included in select rates and offers. You\'ll see it noted on your booking confirmation; otherwise, it can be added at any time.',
   },
   {
-    question: "Is the hotel suitable for families or children?",
-    answer: "Absolutely. We offer Family Suites and a variety of kid-friendly activities, as well as childcare services upon request."
+    q: 'Is the hotel suitable for families or children?',
+    a: 'Absolutely. Our Family Suite is purpose-built for families, and we offer cribs, child-friendly menus, and activity recommendations on request.',
   },
   {
-    question: "Do you offer concierge or local experience services?",
-    answer: "Our dedicated concierge team is available 24/7 to help you book local tours, restaurant reservations, and customized experiences."
+    q: 'Do you offer concierge or local experience services?',
+    a: 'Yes. Our concierge curates everything from guided tours and tastings to private dinners and wellness experiences — just ask.',
   },
   {
-    question: "What is your cancellation policy?",
-    answer: "Cancellations made 48 hours before the check-in date are fully refundable. For more specific rates, please check your booking confirmation."
-  }
+    q: 'What is your cancellation policy?',
+    a: 'Most bookings can be cancelled free of charge up to 48 hours before arrival. Promotional rates may carry different terms — please review at checkout.',
+  },
 ];
 
-const FAQ = () => {
-  const [openIndex, setOpenIndex] = useState(null);
+export default function FAQ() {
+  const [open, setOpen] = useState(null);
 
-  const toggleAccordion = (index) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
+  const toggle = (i) => setOpen(open === i ? null : i);
 
   return (
-    <section className="faq section-padding" id="faq">
-      <div className="container">
-        <div className="faq-layout">
-          <motion.div 
-            className="faq-header"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2>GOT QUESTIONS?</h2>
-            <p>Everything you need to know, plan, and prepare before you arrive at your doorstep</p>
-          </motion.div>
-
-          <div className="faq-content">
-            {faqData.map((item, index) => (
-              <motion.div 
-                className={`faq-item ${openIndex === index ? 'open' : ''}`} 
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <button 
-                  className="faq-question" 
-                  onClick={() => toggleAccordion(index)}
-                  aria-expanded={openIndex === index}
-                >
-                  {item.question}
-                  <motion.div
-                    animate={{ rotate: openIndex === index ? 180 : 0 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <ChevronDown size={20} />
-                  </motion.div>
-                </button>
-                <AnimatePresence>
-                  {openIndex === index && (
-                    <motion.div 
-                      className="faq-answer-wrapper"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <div className="faq-answer">
-                        {item.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+    <section className="faq-section" id="faq">
+      <div className="section-head">
+        <h2 className="section-title">GOT QUESTIONS?</h2>
+        <p className="section-lead">
+          Everything you need to know, plan, and prepare before you arrive at your doorstep.
+        </p>
       </div>
+
+      <ul className="faq-list">
+        {FAQS.map((item, i) => (
+          <li className={`faq-item${open === i ? ' open' : ''}`} key={i}>
+            <button className="faq-q" onClick={() => toggle(i)}>
+              <span>{item.q}</span>
+              <span className="faq-toggle" aria-hidden="true">+</span>
+            </button>
+            <div className="faq-a" style={{ maxHeight: open === i ? '300px' : '0' }}>
+              <p>{item.a}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
-};
-
-export default FAQ;
+}

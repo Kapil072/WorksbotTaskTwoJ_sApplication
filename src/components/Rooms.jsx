@@ -1,106 +1,100 @@
 "use client";
-
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
 import './Rooms.css';
 
-const roomsData = [
+const ROOMS = [
   {
     id: 1,
-    title: "Double Deluxe",
-    subtitle: "Double room bedroom view",
-    description: "Warm light, garden stillness, and a queen bed dressed for long mornings. Your private patio awaits just beyond the door.",
-    image: "/images/image8.jpg",
-    price: "Book"
+    title:  'DOUBLE DELUXE',
+    desc:   'Warm light, garden stillness, and a queen bed dressed for long mornings. Your private patio awaits just beyond the door.',
+    bed:    'Queen Bed',
+    guests: '2 Guests',
+    size:   '55 Sqm',
+    price:  '$199',
+    image:  '/images/image13.jpg',
+    alt:    'Double Deluxe room',
+    href:   '#rooms',
   },
   {
     id: 2,
-    title: "Junior Suite",
-    subtitle: "",
-    description: "Generous space, a king bed, and a sitting area made for unhurried evenings. Comfort elevated to something quietly luxurious.",
-    image: "/images/image9.jpg",
-    price: "Book"
+    title:  'JUNIOR SUITE',
+    desc:   'Generous space, a king bed, and a sitting area made for unhurried evenings. Comfort elevated to something quietly luxurious.',
+    bed:    'King Bed',
+    guests: '2 Guests',
+    size:   '76 Sqm',
+    price:  '$450',
+    image:  '/images/image14.jpg',
+    alt:    'Junior Suite',
+    href:   '#rooms',
   },
   {
     id: 3,
-    title: "Family Suite",
-    subtitle: "",
-    description: "Two king bedrooms, a shared living space, and room to breathe. Everything a family needs, nothing they don't.",
-    image: "/images/image10.jpg",
-    price: "Book"
-  }
+    title:  'FAMILY SUITE',
+    desc:   "Two king bedrooms, a shared living space, and room to breathe. Everything a family needs, nothing they don't.",
+    bed:    '2 King Beds',
+    guests: '4 Guests',
+    size:   '125 Sqm',
+    price:  '$799',
+    image:  '/images/image15.jpg',
+    alt:    'Family Suite',
+    href:   '#rooms',
+  },
 ];
 
-const RoomCard = ({ room, index }) => {
-  const cardRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start end", "end start"]
-  });
-
-  // Parallax effect: even cards scroll one way, odd cards another (or all the same)
-  const isEven = index % 2 === 0;
-  const imageY = useTransform(scrollYProgress, [0, 1], [isEven ? "-20%" : "20%", isEven ? "20%" : "-20%"]);
-
+export default function Rooms() {
   return (
-    <div className="room-block" ref={cardRef}>
-      <motion.div 
-        className="room-img-wrapper" 
-        style={{ overflow: 'hidden', backgroundColor: 'var(--color-gray-lighter)' }}
-        whileHover="hover"
-      >
-        <motion.div 
-          style={{ y: imageY, height: '120%', originX: 0.5, originY: 0.5 }}
-          initial={{ filter: 'blur(10px)', scale: 1.1 }}
-          whileInView={{ filter: 'blur(0px)', scale: 1 }}
-          variants={{
-            hover: { scale: 0.5, transition: { duration: 0.6, ease: [0.33, 1, 0.68, 1] } }
-          }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1.2, delay: index * 0.1 }}
-        >
-          <img src={room.image} alt={room.title} />
-        </motion.div>
-      </motion.div>
-      <motion.div 
-        className="room-info"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-      >
-        {room.subtitle && <p className="room-subtitle">{room.subtitle}</p>}
-        <h3>{room.title}</h3>
-        <p>{room.description}</p>
-        <button className="btn btn-outline">{room.price}</button>
-      </motion.div>
-    </div>
-  );
-};
+    <section className="rooms-section" id="rooms">
+      <div className="section-head">
+        <h2 className="section-title">rooms</h2>
+        <p className="section-lead">
+          Each room is a sanctuary — designed with care, finished with character,
+          and made to feel like yours from the moment you arrive.
+        </p>
+      </div>
 
-const Rooms = () => {
-  return (
-    <section className="rooms section-padding" id="rooms">
-      <div className="container">
-        <motion.div 
-          className="rooms-header text-center"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2>rooms</h2>
-          <p>Each room is a sanctuary — designed with care, finished with character, and made to feel like yours from the moment you arrive.</p>
-        </motion.div>
-        
-        <div className="rooms-grid">
-          {roomsData.map((room, index) => (
-            <RoomCard key={room.id} room={room} index={index} />
-          ))}
-        </div>
+      <div className="rooms-grid">
+        {ROOMS.map(room => (
+          <article className="room-card" key={room.id} data-anim>
+            <div className="room-media">
+              <img src={room.image} alt={room.alt} />
+            </div>
+            <div className="room-body">
+              <h3>{room.title}</h3>
+              <p className="room-desc">{room.desc}</p>
+              <div className="room-reveal">
+                <div className="room-specs">
+                  <span className="spec">
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                      <path d="M3 17v-4a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4M3 17h18M3 17v3M21 17v3M6 10V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"
+                        stroke="currentColor" strokeWidth="1.4" fill="none"/>
+                    </svg>
+                    {room.bed}
+                  </span>
+                  <span className="spec">
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                      <circle cx="9" cy="8" r="3" stroke="currentColor" strokeWidth="1.4" fill="none"/>
+                      <circle cx="17" cy="9" r="2.5" stroke="currentColor" strokeWidth="1.4" fill="none"/>
+                      <path d="M3 19c.5-3 3-5 6-5s5.5 2 6 5M14 19c.4-2 2-3.5 4-3.5s3 1 3.5 2.5"
+                        stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round"/>
+                    </svg>
+                    {room.guests}
+                  </span>
+                  <span className="spec">
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                      <path d="M4 4h4M4 4v4M20 4h-4M20 4v4M4 20h4M4 20v-4M20 20h-4M20 20v-4"
+                        stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round"/>
+                    </svg>
+                    {room.size}
+                  </span>
+                </div>
+                <div className="room-price">
+                  <span className="amt">{room.price}</span>
+                  <em>/night</em>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
-};
-
-export default Rooms;
+}

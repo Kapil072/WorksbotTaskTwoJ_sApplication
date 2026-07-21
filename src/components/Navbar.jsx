@@ -1,56 +1,106 @@
 "use client";
-
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import Link from "next/link";
-import MenuOverlay from './MenuOverlay';
+import { useState, useEffect, useRef } from 'react';
 import './Navbar.css';
 
-const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+const LINKS = [
+  { label: 'Home',        href: '#hero' },
+  { label: 'Rooms',       href: '#rooms' },
+  { label: 'Wine & Dine', href: '#dine' },
+  { label: 'Offers',      href: '#offers' },
+  { label: 'FAQ',         href: '#faq' },
+  { label: 'Reserve',     href: '#reserve', italic: true },
+];
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  
+  // 1. Create a reference to attach directly to the header HTML
+  const headerRef = useRef(null);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
+      // If the header isn't rendered yet, do nothing
+      if (!headerRef.current) return;
+      
+      const currentScrollY = window.scrollY;
+      
+      // 2. Directly manipulate the DOM (Bypasses React's slow render cycle)
+      if (currentScrollY > 40) {
+        headerRef.current.classList.add('scrolled');
       } else {
-        setScrolled(false);
+        headerRef.current.classList.remove('scrolled');
       }
+
+      if (currentScrollY > lastScrollY.current && currentScrollY > 80) {
+        headerRef.current.classList.add('hidden'); // Scrolling down
+      } else {
+        headerRef.current.classList.remove('hidden'); // Scrolling up
+      }
+
+      lastScrollY.current = currentScrollY;
     };
-    window.addEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    
+    // Run it once instantly on page load
+    handleScroll();
+    
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
+
+  const close = () => setOpen(false);
+
   return (
     <>
-      <motion.nav 
-        className={`navbar ${scrolled ? 'scrolled' : ''}`}
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1] }}
-      >
-        <div className="navbar-container container flex-between">
-          <Link href="/" className="navbar-logo-container">
-            <img src="/images/image1.png" alt="Logo" className="navbar-logo-icon" />
-            <span className="navbar-logo-text">Hotellia</span>
-          </Link>
-          
-          <div className="navbar-action-group">
-            <Link href="/reserve" className="reserve-icon-btn" aria-label="Reserve">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-concierge-bell" aria-hidden="true"><path d="M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z"></path><path d="M20 16a8 8 0 1 0-16 0"></path><path d="M12 4v4"></path><path d="M10 4h4"></path></svg>
-            </Link>
-            
-            <button className="menu-pill-btn" onClick={() => setIsMenuOpen(true)}>
-              Menu
-            </button>
-          </div>
+      {/* 3. Attach the ref to the header here, keep the default class */}
+      <header ref={headerRef} className="site-header" id="siteHeader">
+        <a href="#hero" className="brand" aria-label="Hotellia home">
+          <svg className="brand-icon" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" strokeWidth="1.2"/>
+            <path d="M14 13 V27 M14 20 H26 M26 13 V27" stroke="currentColor" strokeWidth="1.2" fill="none" strokeLinecap="square"/>
+          </svg>
+          <span className="brand-name">Hotellia</span>
+        </a>
+
+        <nav className="site-nav">
+          <button className="icon-btn" aria-label="Concierge">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18">
+              <path d="M12 4 A6 6 0 0 1 18 10 V15 H6 V10 A6 6 0 0 1 12 4 Z M5 16 H19 M11 19 H13"
+                stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
+          <button
+            className="menu-btn"
+            onClick={() => setOpen(true)}
+            aria-expanded={open}
+            aria-controls="menuPanel"
+          >
+            <span>Menu</span>
+          </button>
+        </nav>
+      </header>
+
+      {/* Full-screen menu */}
+      <div className={`menu-panel${open ? ' open' : ''}`} id="menuPanel" aria-hidden={!open}>
+        <div className="menu-inner">
+          <button className="menu-close" onClick={close} aria-label="Close menu">✕</button>
+          <ul>
+            {LINKS.map(l => (
+              <li key={l.href}>
+                <a href={l.href} className={l.italic ? 'reserve' : ''} onClick={close}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-      </motion.nav>
-      
-      <MenuOverlay isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+      </div>
     </>
   );
-};
-
-export default Navbar;
+}

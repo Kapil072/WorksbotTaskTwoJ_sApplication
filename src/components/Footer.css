@@ -1,113 +1,99 @@
-/* Footer — dark green #1c3d2d (matching Framer's #1c3d2d token), off-white text */
-.footer {
-  background-color: var(--color-primary-green);
-  color: #f2f2f2;
-  padding: 100px 0 0 0;
+.site-footer {
+  background: var(--color-accent);
+  color: var(--color-cream);
+  padding-top: var(--sp-7);
   overflow: hidden;
+  position: relative;
+  z-index: 2;
 }
 
-.footer-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 60px;
-  margin-bottom: 100px;
+.footer-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--sp-5);
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-areas:
+    "tagline links1 links2"
+    "tagline contact contact";
+  column-gap: var(--sp-5);
+  row-gap: var(--sp-5);
+  align-items: start;
 }
 
-@media (min-width: 992px) {
-  .footer-grid {
-    flex-direction: row;
-    justify-content: space-between;
-  }
-}
-
-.footer-left {
-  flex: 1;
-  max-width: 500px;
-}
-
-/* Statement — Libre Baskerville, #f2f2f2 off-white */
-.footer-statement {
+.footer-tagline {
+  grid-area: tagline;
   font-family: var(--font-serif);
-  font-size: 28px;
   font-weight: 400;
+  font-size: clamp(20px, 1.7vw, 26px);
   line-height: 1.45;
-  color: #f2f2f2;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #fff;
+  max-width: 22ch;
 }
 
-.footer-right {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-  max-width: 380px;
-}
+/* Links columns */
+.footer-links    { display: contents; }
+.footer-col.primary   { grid-area: links1; }
+.footer-col.secondary { grid-area: links2; }
+.footer-col ul   { list-style: none; padding: 0; margin: 0; }
+.footer-col li   { margin: 12px 0; }
+.footer-col a    { color: #fff; font-size: 14px; transition: opacity .2s; }
+.footer-col a:hover { opacity: .6; }
 
-.footer-links-grid {
-  display: flex;
-  gap: 60px;
-}
-
-.footer-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* Nav links — Inter 400, faded green-grey */
-.footer-nav a {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 400;
-  color: rgba(242, 242, 242, 0.6);
-  text-decoration: none;
-  transition: color 0.25s ease;
-  letter-spacing: 0.01em;
-}
-
-.footer-nav a:hover {
-  color: #f2f2f2;
-}
-
+/* Contact */
 .footer-contact {
+  grid-area: contact;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
-
-/* Contact info — Inter 400, faded */
-.footer-contact p,
-.footer-contact a {
-  display: flex;
+.contact-item {
+  display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-sans);
+  color: rgba(255,255,255,.7);
   font-size: 14px;
-  font-weight: 400;
-  color: rgba(242, 242, 242, 0.6);
   text-decoration: none;
-  margin: 0;
-  transition: color 0.25s ease;
+  transition: color .2s;
 }
+.contact-item:hover { color: #fff; }
+.contact-item svg   { flex-shrink: 0; }
 
-.footer-contact a:hover {
-  color: #f2f2f2;
+/* Giant SVG wordmark */
+.footer-mark {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--sp-4) 0 0;
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: #fff;
 }
 
 .footer-bottom {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  padding: 0;
-  margin: 0;
+  padding: var(--sp-3) var(--gutter) var(--sp-4);
+  opacity: .55;
+  font-size: 12px;
+  text-align: center;
 }
 
-/* Massive HOTELLIA wordmark — Libre Baskerville, #f2f2f2, 15vw */
-.footer-logo {
-  font-family: var(--font-serif);
-  font-size: 15vw;
-  line-height: 0.82;
-  color: #f2f2f2;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  margin-bottom: -1vw;
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "tagline tagline"
+      "links1 links2"
+      "contact contact";
+  }
+}
+@media (max-width: 600px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    grid-template-areas: "tagline" "links1" "links2" "contact";
+    gap: var(--sp-3);
+    padding-bottom: var(--sp-4);
+  }
+  .footer-tagline { font-size: 18px; max-width: none; }
 }

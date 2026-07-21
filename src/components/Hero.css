@@ -1,99 +1,92 @@
-/* Hero — full viewport, bottom-aligned content, massive serif title */
+/* ── Hero — sticky so sections slide OVER it ── */
 .hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  overflow: hidden;
-  padding-bottom: 20px;
-}
-
-.hero-bg {
-  position: absolute;
+  position: sticky;
   top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  height: 100vh;
+  min-height: 640px;
+  color: #fff;
+  overflow: hidden;
   z-index: 1;
 }
 
+/* Background image with CSS scale-down animation */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
 .hero-bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.06);
+  animation: heroScale 12s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes heroScale {
+  to { transform: scale(1); }
 }
 
-/* Exact gradient from Framer: linear-gradient(180deg, rgba(0,0,0,0) 65%, rgba(0,0,0,1) 100%) */
+/* Gradient overlay */
 .hero-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 65%, rgba(0, 0, 0, 1) 100%);
+  inset: 0;
   z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.18) 0%,
+    rgba(0,0,0,0)   30%,
+    rgba(0,0,0,.35) 100%
+  );
 }
 
-.hero-content {
-  position: relative;
+/* Content anchored to bottom */
+.hero-foot {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: clamp(60px, 8vh, 110px);
   z-index: 3;
   width: 100%;
-  color: var(--color-white);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  padding: 0;
 }
 
-.hero-text-top {
+.hero-tag-row {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: -10px;
-  padding: 0 40px;
+  padding: 0 var(--gutter);
+  margin-bottom: clamp(24px, 3vw, 56px);
 }
 
-/* Exact text-shadow from Framer: 0 0 4px #00000080 */
-.hero-subtitle {
+.eyebrow {
   font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: var(--color-white);
-  text-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  font-weight: 700;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: -0.04em;
+  line-height: 1.4;
+  margin: 0;
+  white-space: nowrap;
 }
+.eyebrow.right { text-align: right; }
 
-.hero-title-wrapper {
+/* SVG wordmark fills full width */
+.brand-title {
+  display: block;
   width: 100%;
-  text-align: center;
-  line-height: 0.85;
-}
-
-/* Massive HOTELLIA title — Libre Baskerville, 15vw */
-.hero-title {
-  font-family: var(--font-serif);
-  font-size: 15vw;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
   margin: 0;
   padding: 0;
-  color: var(--color-white);
-  text-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 0;
+  line-height: 0;
+}
+.brand-title svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-@media (max-width: 768px) {
-  .hero-text-top {
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 0 20px;
-    margin-bottom: 10px;
-  }
-  .hero-subtitle {
-    font-size: 12px;
-  }
-  .hero-title {
-    font-size: 18vw;
-  }
+@media (max-width: 600px) {
+  .hero-foot       { bottom: 72px; }
+  .hero-tag-row    { gap: var(--sp-2); margin-bottom: var(--sp-2); }
+  .eyebrow         { white-space: normal; font-size: 13px; max-width: 18ch; letter-spacing: -0.02em; }
+  .brand-title     { padding: 0 16px; }
 }

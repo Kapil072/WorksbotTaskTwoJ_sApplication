@@ -1,100 +1,134 @@
-/* Rooms — white background */
-.rooms {
-  background-color: var(--color-white);
+.rooms-section {
+  background: var(--color-cream);
+  position: relative;
+  z-index: 2;
 }
-
-.rooms-header {
-  margin-bottom: 72px;
-  text-align: center;
-}
-
-/* Section title — Libre Baskerville, #1c3d2d, uppercase */
-.rooms-header h2 {
-  font-family: var(--font-serif);
-  font-size: clamp(32px, 4vw, 52px);
-  font-weight: 400;
-  color: var(--color-primary-green);
-  margin-bottom: 24px;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
-}
-
-/* Subtitle — Libre Baskerville, #b3b3b3 */
-.rooms-header p {
-  font-family: var(--font-serif);
-  font-size: 20px;
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1.6;
-  max-width: 760px;
-  margin: 0 auto;
-  color: var(--color-gray-medium);
+.rooms-section .section-head {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
 .rooms-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 60px;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+  padding: 0 var(--gutter) var(--sp-7);
+  max-width: var(--container);
+  margin: 0 auto;
 }
 
-@media (min-width: 768px) {
-  .rooms-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 48px 32px;
-  }
-}
-
-.room-block {
+/* ── Card ── */
+.room-card {
+  position: relative;
+  background: var(--color-bg);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
+  height: 580px;
+  cursor: pointer;
 }
 
-/* Room image — 30px border-radius (from Framer border-radius: 30px ×14) */
-.room-img-wrapper {
+/* Image — shrinks width to 60% on hover */
+.room-media {
   position: relative;
-  height: 480px;
-  border-radius: var(--radius-pill);
+  width: 100%;
+  aspect-ratio: 4/3;
+  flex-shrink: 0;
+  align-self: center;
   overflow: hidden;
-  margin-bottom: 24px;
+  transition: width .55s var(--ease);
+  will-change: width;
 }
-
-.room-img-wrapper img {
+.room-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s ease;
+  transition: transform 1.2s var(--ease);
 }
+.room-card:hover .room-media       { width: 60%; }
+.room-card:hover .room-media img   { transform: scale(1.04); }
 
-.room-img-wrapper:hover img {
-  transform: scale(1.03);
+/* Body */
+.room-body {
+  flex: 1 1 auto;
+  padding: 28px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
-
-/* Room name — Libre Baskerville, #1c3d2d */
-.room-info h3 {
+.room-body h3 {
   font-family: var(--font-serif);
-  font-size: 26px;
   font-weight: 400;
-  color: var(--color-primary-green);
-  margin-bottom: 10px;
-  letter-spacing: -0.01em;
+  font-size: clamp(22px, 2.2vw, 30px);
+  letter-spacing: -0.02em;
+  color: var(--color-title);
+  margin-bottom: 12px;
+}
+.room-desc {
+  color: var(--color-ink);
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 52ch;
+  margin-bottom: 0;
 }
 
-/* Room description — Inter, #b3b3b3 */
-.room-info p {
+/* Specs + price — hidden until hover */
+.room-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: 0;
+  transition: max-height .55s var(--ease), opacity .35s var(--ease), margin-top .55s var(--ease);
+}
+.room-card:hover .room-reveal {
+  max-height: 220px;
+  opacity: 1;
+  margin-top: 22px;
+}
+.room-specs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+}
+.spec {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.room-price {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3vw, 40px);
+  color: var(--color-title);
+  letter-spacing: -0.02em;
+}
+.room-price .amt { font-weight: 400; }
+.room-price em {
+  font-style: normal;
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.6;
-  color: var(--color-gray-medium);
-  margin-bottom: 20px;
-  font-weight: 400;
+  color: var(--color-ink-soft);
+  margin-left: 2px;
 }
 
-/* Italic type label — Libre Baskerville italic, #b3b3b3 */
-.room-subtitle {
-  font-family: var(--font-serif);
-  font-size: 14px;
-  font-style: italic;
-  color: var(--color-gray-medium);
-  margin-bottom: 8px !important;
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .rooms-grid { grid-template-columns: 1fr; }
+  .room-card  { height: auto; }
+  .room-media { align-self: stretch; }
+  .room-card:hover .room-media { width: 100%; }
+  .room-reveal { max-height: 220px; opacity: 1; margin-top: 22px; }
+}
+@media (max-width: 600px) {
+  .rooms-grid { gap: var(--sp-2); }
+  .room-body  { padding: 20px 18px 24px; }
+  .room-specs { gap: 14px; font-size: 13px; }
 }

@@ -1,95 +1,89 @@
-/* Wine & Dine — white background */
-.wine-dine {
-  background-color: var(--color-white);
-}
-
-.wine-dine-header {
-  margin-bottom: 72px;
-  text-align: center;
-}
-
-/* Section title — Libre Baskerville, #1c3d2d, uppercase */
-.wine-dine-header h2 {
-  font-family: var(--font-serif);
-  font-size: clamp(32px, 4vw, 52px);
-  font-weight: 400;
-  color: var(--color-primary-green);
-  margin-bottom: 24px;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
-}
-
-/* Description — Inter, #2b2822 */
-.wine-dine-desc {
-  font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.65;
-  max-width: 680px;
-  margin: 0 auto;
-  color: var(--color-text-dark);
-  font-weight: 400;
-}
-
-.wine-dine-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 60px;
-  margin-bottom: 80px;
-}
-
-@media (min-width: 768px) {
-  .wine-dine-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-  }
-}
-
-.wine-dine-img-wrapper {
+/* ── Dine Section ── */
+.dine-section {
+  background: var(--color-cream);
   position: relative;
-  height: 480px;
-  border-radius: var(--radius-pill);
-  overflow: hidden;
-  margin-bottom: 24px;
+  z-index: 2;
 }
 
-.wine-dine-img-wrapper img {
+.dine-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+  padding: 0 var(--gutter) var(--sp-7);
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+/* ── Card ── */
+.dine-card {
+  position: relative;
+  background: var(--color-bg);
+  overflow: hidden;
+  aspect-ratio: 1 / 1.05;
+  cursor: pointer;
+}
+
+/* Image container — shrinks to 46% width on hover (exact reference behaviour) */
+.dine-media {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  overflow: hidden;
+  transform-origin: 50% 38%;
+  transition: transform .9s var(--ease);
+  will-change: transform;
+}
+.dine-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s ease;
+  transition: transform 1.2s var(--ease);
 }
 
-.wine-dine-img-wrapper:hover img {
-  transform: scale(1.03);
+/* Hover: image shrinks to 46% size */
+.dine-card:hover .dine-media {
+  transform: scale(0.46);
 }
+.dine-card:hover .dine-meta   { color: var(--color-title); }
+.dine-card:hover .dine-meta h3 { color: var(--color-ink); opacity: 1; }
 
-/* Section card title — Libre Baskerville, #1c3d2d */
-.wine-dine-info h3 {
+/* Label */
+.dine-meta {
+  position: absolute;
+  left: 36px;
+  bottom: 28px;
+  color: #fff;
+  text-align: left;
+  transition: color .5s var(--ease);
+  z-index: 2;
+}
+.dine-meta .kicker {
   font-family: var(--font-serif);
-  font-size: 26px;
-  font-weight: 400;
-  color: var(--color-primary-green);
-  margin-bottom: 10px;
+  font-size: clamp(24px, 2.4vw, 34px);
   letter-spacing: -0.01em;
+  color: inherit;
+  text-transform: uppercase;
+  font-weight: 400;
+  display: block;
+  line-height: 1.1;
 }
-
-/* Card description — Inter, #b3b3b3 */
-.wine-dine-info p {
+.dine-meta h3 {
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--color-gray-medium);
-  margin-bottom: 20px;
+  font-weight: 400;
+  font-size: 16px;
+  color: inherit;
+  opacity: .9;
+  margin-top: 6px;
+  line-height: 1;
 }
 
-/* Footer quote — Libre Baskerville italic, #1c3d2d */
-.wine-dine-footer {
-  max-width: 800px;
-  margin: 0 auto;
-  font-family: var(--font-serif);
-  font-size: 20px;
-  font-style: italic;
-  line-height: 1.65;
-  color: var(--color-primary-green);
-  text-align: center;
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .dine-grid { grid-template-columns: 1fr; }
+  .dine-card:hover .dine-media { transform: none; }
+  .dine-meta { left: 22px; bottom: 22px; }
+}
+@media (max-width: 600px) {
+  .dine-grid  { gap: var(--sp-2); }
+  .dine-card  { aspect-ratio: 4/5; }
+  .dine-meta  { left: 18px; bottom: 18px; }
 }

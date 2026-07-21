@@ -2,9 +2,11 @@ import React from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import '../index.css';
+import 'lenis/dist/lenis.css';
+
 export const metadata = {
-  title: 'Hotellia - A Boutique Hotel',
-  description: 'Hotellia is a beautiful boutique hotel.',
+  title: 'Hotellia — A Boutique Hotel',
+  description: 'Hotellia is a clean, minimal website template crafted for boutique hotels, luxury resorts, and serene hospitality experiences.',
 };
 
 export default function RootLayout({ children }) {
@@ -12,9 +14,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <Navbar />
-        <main>
-          {children}
-        </main>
+        {children}
         <Footer />
       </body>
     </html>

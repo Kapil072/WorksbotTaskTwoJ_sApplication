@@ -1,163 +1,182 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Manrope:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=Manrope:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
 
+/* ============================================================
+   HOTELLIA — exact tokens from reference
+   ============================================================ */
 :root {
-  /* Exact color tokens from the Framer site */
-  --color-white: #fff;
-  --color-black: #000;
-  --color-dark: #222;
-  --color-text-dark: #2b2822;
-  --color-gray-light: #ebebeb;
-  --color-gray-medium: #b3b3b3;
-  --color-gray-lighter: #f2f2f2;
-  --color-primary-green: #1c3d2d;
+  --color-title:       #2b2822;
+  --color-ink:         #000000;
+  --color-ink-soft:    #555555;
+  --color-muted:       #b3b3b3;
+  --color-accent:      #1c3d2d;
+  --color-accent-deep: #102a1f;
+  --color-cream:       #f2f2f2;
+  --color-paper:       #ebebeb;
+  --color-bg:          #ffffff;
+  --color-line:        rgba(0,0,0,0.08);
+  --color-overlay:     rgba(0,0,0,0.32);
 
-  /* Typography */
-  --font-serif: 'Libre Baskerville', 'Times New Roman', serif;
-  --font-sans: 'Inter', Arial, sans-serif;
-  --font-manrope: 'Manrope', Arial, sans-serif;
+  --font-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --font-sans:  "Inter", "Manrope", system-ui, sans-serif;
 
-  /* Layout */
-  --max-width: 1200px;
+  --fs-hero:    clamp(72px, 16vw, 234px);
+  --fs-h2:      clamp(28px, 4vw, 40px);
+  --fs-h3:      clamp(20px, 2.2vw, 26px);
+  --fs-lead:    clamp(15px, 1.4vw, 18px);
+  --fs-body:    16px;
+  --fs-small:   14px;
+  --fs-kicker:  12px;
+  --fs-eyebrow: 18px;
 
-  /* Border radius tokens from Framer site */
-  --radius-pill: 30px;
-  --radius-card: 24px;
-  --radius-input: 11px;
-  --radius-small: 10px;
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 40px;
+  --sp-5: 64px;
+  --sp-6: 96px;
+  --sp-7: 140px;
+
+  --container: 1320px;
+  --gutter:    clamp(20px, 4vw, 56px);
+  --radius:    6px;
+
+  --ease:        cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur:         600ms;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  -webkit-font-smoothing: inherit;
-}
+/* ── Reset (exact match to reference styles.css) ── */
+*, *::before, *::after { box-sizing: border-box; }
 
-html, body {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+/* Lenis — prevent html height issues */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
 
+html { scroll-behavior: smooth; }
 body {
+  margin: 0;
   font-family: var(--font-sans);
-  background-color: var(--color-white);
-  color: var(--color-text-dark);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--color-ink);
+  background: var(--color-bg);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  font-size: 16px;
-  line-height: 1.2em;
 }
+img    { max-width: 100%; display: block; }
+a      { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+h1,h2,h3,h4 { margin: 0; font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; }
+p  { margin: 0; }
+ul { list-style: none; padding: 0; margin: 0; }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  line-height: 1.2;
-  margin: 0;
-}
-
-p {
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-.container {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 40px;
-}
-
-@media (max-width: 768px) {
-  .container {
-    padding: 0 20px;
-  }
-}
-
-/* Common Layout Utilities */
-.section-padding {
-  padding: 80px 0;
-}
-
-@media (min-width: 768px) {
-  .section-padding {
-    padding: 120px 0;
-  }
-}
-
-.flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.flex-between {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.grid-2 {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 40px;
-}
-
-@media (min-width: 768px) {
-  .grid-2 {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.text-center {
+/* ── Shared section head ── */
+.section-head {
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  padding-top: var(--sp-7);
+  padding-bottom: var(--sp-5);
   text-align: center;
 }
-
-/* Button styles matching Framer site pill shape */
-.btn {
+.section-title {
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--color-title);
+  margin: 0;
+}
+.section-lead {
+  max-width: 640px;
+  margin: var(--sp-3) auto 0;
+  color: var(--color-ink);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+.kicker {
+  font-family: var(--font-sans);
+  font-size: var(--fs-kicker);
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+.pill-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 32px;
-  background-color: var(--color-primary-green);
-  color: var(--color-white);
-  font-family: var(--font-manrope);
+  padding: 12px 26px;
+  background: var(--color-ink);
+  color: #fff;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: .02em;
   font-weight: 500;
-  font-size: 14px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  border-radius: var(--radius-pill);
-  transition: all 0.3s ease;
-  cursor: pointer;
-  border: none;
+  transition: background .25s var(--ease), transform .25s var(--ease);
+  text-decoration: none;
+}
+.pill-btn:hover { background: var(--color-accent); transform: translateY(-1px); }
+
+/* ────────────────────────────────────────────────────────────
+   SCROLL REVEAL
+   Elements start invisible + shifted down.
+   IntersectionObserver adds .is-in → they fade/slide up.
+──────────────────────────────────────────────────────────── */
+[data-anim] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 900ms var(--ease), transform 900ms var(--ease);
+}
+[data-anim].is-in {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.btn:hover {
-  background-color: var(--color-black);
-}
+/* ────────────────────────────────────────────────────────────
+   STICKY HERO STACK
+   Hero is position:sticky; top:0; z-index:1  (set in Hero.css)
+   All sections after it must be z-index:2 + solid background
+   so they physically SLIDE OVER the pinned hero as you scroll.
+   This creates the exact Framer "sections crawl over hero" effect.
+──────────────────────────────────────────────────────────── */
 
-.btn-outline {
-  background-color: transparent;
-  border: 1px solid var(--color-primary-green);
-  color: var(--color-primary-green);
+/* class names match exactly what each component JSX uses */
+.ticker-section,
+.dine-section,
+.experiences-section,
+.rooms-section,
+.offers-section,
+.reviews-section,
+.note-section,
+.faq-section,
+.site-footer {
+  position: relative;
+  z-index: 2;
+  background: var(--color-cream);
 }
+.reviews-section { background: var(--color-bg); }
+.note-section    { background: var(--color-bg); }
+.site-footer     { background: var(--color-accent); }
 
-.btn-outline:hover {
-  background-color: var(--color-primary-green);
-  color: var(--color-white);
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  :root { --sp-7: 96px; }
+}
+@media (max-width: 600px) {
+  :root { --sp-7: 64px; --sp-6: 48px; --gutter: 20px; }
+  .section-head { padding-top: var(--sp-6); padding-bottom: var(--sp-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+  [data-anim] { opacity: 1; transform: none; }
 }

@@ -1,46 +1,75 @@
-/* Marquee — white bg, top/bottom borders, scrolling text */
-.marquee-container {
+/* ── Ticker ── */
+.ticker-section {
+  background: var(--color-cream);
+  color: var(--color-title);
+  padding: 28px 0;
   overflow: hidden;
-  background-color: var(--color-white);
-  padding: 32px 0;
-  border-bottom: 1px solid var(--color-gray-light);
-  border-top: 1px solid var(--color-gray-light);
-  display: flex;
-  white-space: nowrap;
+  position: relative;
+  z-index: 2;
 }
 
-.marquee-track {
-  display: flex;
-  width: max-content;
-}
-
-.marquee-content {
+.ticker-track {
   display: flex;
   align-items: center;
+  gap: 80px;
+  width: max-content;
+  /* moves by -50% = one full set, then snaps — seamless loop */
+  animation: tickerScroll 40s linear infinite;
+  will-change: transform;
+}
+.ticker-section:hover .ticker-track {
+  animation-play-state: paused;
 }
 
-.marquee-item {
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Offer item */
+.ticker-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: inherit;
+  gap: 4px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.ticker-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 22px;
+  letter-spacing: .03em;
+  line-height: 1.1;
+}
+.ticker-sub {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--color-ink);
+  letter-spacing: 0;
+}
+
+/* Logo item */
+.ticker-logo {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-right: 60px;
   font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 26px;
+  letter-spacing: -.01em;
+  color: var(--color-title);
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
-/* Green uppercase bold labels — Inter 600 */
-.marquee-item strong {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-primary-green);
-}
-
-/* Italic serif subtitle — #b3b3b3 */
-.marquee-sub {
-  font-size: 15px;
-  color: var(--color-gray-medium);
-  font-style: italic;
-  font-family: var(--font-serif);
-  font-weight: 400;
+@media (max-width: 600px) {
+  .ticker-section  { padding: 18px 0; }
+  .ticker-track    { gap: 48px; animation-duration: 28s; }
+  .ticker-title    { font-size: 18px; }
+  .ticker-sub      { font-size: 12px; }
+  .ticker-logo     { font-size: 20px; }
 }
