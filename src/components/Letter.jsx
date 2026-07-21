@@ -4,36 +4,44 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import './Letter.css';
 
 export default function Letter() {
-  // We track the wrapper to know exactly when it enters the screen
-  const wrapperRef = useRef(null);
+  const sectionRef = useRef(null);
 
-  // useScroll works perfectly with Lenis because Lenis passes native scroll events
+  // 1. Track the scroll progress of the entire section
   const { scrollYProgress } = useScroll({
-    target: wrapperRef,
-    // Start folding when the top of the wrapper is 90% down the screen
-    // Finish folding completely flat when it reaches the center
-    offset: ["start 90%", "center center"] 
+    target: sectionRef,
+    // Triggers as the letter enters the bottom of the screen, finishes in the center
+    offset: ["start end", "center center"]
   });
 
-  // Maps the scroll progress to Framer's exact rotation values (-90 to 0)
-  const rotateX = useTransform(scrollYProgress, [0, 1], [-90, 0]);
-  
-  // Optional: Framer often fades the opacity slightly from 0 to 1 during the fold
-  const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [0, 1, 1]);
+  // 2. The New Framer Motion Math:
+  // Starts pushed down 150px, scales up from 85% size, and tilts very slightly
+  const y = useTransform(scrollYProgress, [0, 1], [150, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.85, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 0.8], [0, 1]);
+  // Optional: A tiny 3D rotation from the center makes it feel like it has weight
+  const rotateX = useTransform(scrollYProgress, [0, 1], [15, 0]); 
 
   return (
-    <section className="note-section" id="note">
-      {/* framer-hnckii (Wrapper) */}
-      <div className="note-wrapper" ref={wrapperRef}>
+    <section className="note-section" id="note" ref={sectionRef}>
+      
+      <motion.div 
+        className="note-wrapper"
+        style={{
+          y: y,
+          scale: scale,
+          opacity: opacity,
+          rotateX: rotateX,
+          // Transforms from the absolute center of the card now, not the bottom
+          transformOrigin: "center center", 
+          transformPerspective: 1200,       
+          transformStyle: "preserve-3d",
+          willChange: "transform"
+        }}
+      >
         
-        {/* framer-1ymxzjl (First Part) */}
         <div className="note-first-part">
           <div className="note-head">
-           <img 
-              src="/images/image6.png" 
-              alt="Hotellia Logo" 
-              className="note-mark" 
-            />
+            <img src="/images/image6.png" alt="Hotellia Logo" className="note-mark" />
             <h2>DEAR GUEST,</h2>
           </div>
           
@@ -56,27 +64,16 @@ export default function Letter() {
           </div>
         </div>
 
-        {/* framer-o3hcys (Paper Transform) - acts as physical space/hinge point */}
         <div className="note-hinge-spacer"></div>
 
-        {/* framer-1xnnjc (Second Part) - The 3D Fold */}
-        <motion.div 
-          className="note-second-part"
-          style={{
-            rotateX: rotateX,
-            opacity: opacity,
-            transformOrigin: "50% 0% 0px", // Exact origin from the Framer HTML
-            transformPerspective: 1200,    // Exact perspective from the Framer HTML
-            willChange: "transform"
-          }}
-        >
+        <div className="note-second-part">
           <div className="signature-content">
             <p className="script-sign">Marco Delacroix</p>
             <p className="signature">Marco Delacroix, General Manager</p>
           </div>
-        </motion.div>
+        </div>
 
-      </div>
+      </motion.div>
     </section>
   );
 }
