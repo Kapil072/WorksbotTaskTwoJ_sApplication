@@ -3,7 +3,6 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import FAQ from '../../components/FAQ';
-import './reserve.css';
 
 export default function Reserve() {
   useEffect(() => {

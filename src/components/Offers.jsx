@@ -1,5 +1,4 @@
 "use client";
-import './Offers.css';
 
 const OFFERS = [
   {

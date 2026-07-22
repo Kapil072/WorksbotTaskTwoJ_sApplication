@@ -1,5 +1,4 @@
 "use client";
-import './Rooms.css';
 
 const ROOMS = [
   {

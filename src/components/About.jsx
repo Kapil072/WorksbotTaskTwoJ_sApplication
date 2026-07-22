@@ -2,7 +2,6 @@
 
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import './About.css';
 
 const About = () => {
   const ref = useRef(null);

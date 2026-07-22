@@ -1,5 +1,4 @@
 "use client";
-import './WineDine.css';
 
 const CARDS = [
   {

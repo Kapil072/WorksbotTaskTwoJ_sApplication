@@ -1,5 +1,4 @@
 "use client";
-import './Marquee.css';
 
 // Logo SVG matching the reference exactly
 function Logo() {

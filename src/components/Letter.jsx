@@ -1,7 +1,6 @@
 "use client";
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import './Letter.css';
 
 export default function Letter() {
   const sectionRef = useRef(null);
@@ -46,21 +45,41 @@ export default function Letter() {
           </div>
           
           <div className="note-body-text">
-            <p>
+            {/* ── Paragraph 1: No delay ── */}
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-10%" }}
+              transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+            >
               Welcome to Hotellia. We are honoured to have you with us. This hotel was built
               around a single idea — that a great stay is felt in the details. From the thread
               count of your sheets to the view from your window, everything here has been chosen
               with one purpose: your complete comfort.
-            </p>
-            <p>
+            </motion.p>
+            
+            {/* ── Paragraph 2: 0.1s delay ── */}
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-10%" }}
+              transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
+            >
               Our team is available around the clock to assist with anything you may need —
               whether that is a dinner reservation, local recommendations, extra pillows, or
               simply a question. We are here, and we are glad you are here too.
-            </p>
-            <p>
+            </motion.p>
+            
+            {/* ── Paragraph 3: 0.2s delay ── */}
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-10%" }}
+              transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }}
+            >
               We hope your time with us feels like a genuine pause from the ordinary. Rest well,
               explore freely, and make yourself entirely at home.
-            </p>
+            </motion.p>
           </div>
         </div>
 

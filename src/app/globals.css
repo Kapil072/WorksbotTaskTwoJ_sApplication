@@ -1,0 +1,1651 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=Manrope:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   HOTELLIA â€” exact tokens from reference
+   ============================================================ */
+:root {
+  --color-title:       #2b2822;
+  --color-ink:         #000000;
+  --color-ink-soft:    #555555;
+  --color-muted:       #b3b3b3;
+  --color-accent:      #1c3d2d;
+  --color-accent-deep: #102a1f;
+  --color-cream:       #f2f2f2;
+  --color-paper:       #ebebeb;
+  --color-bg:          #ffffff;
+  --color-line:        rgba(0,0,0,0.08);
+  --color-overlay:     rgba(0,0,0,0.32);
+
+  --font-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --font-sans:  "Inter", "Manrope", system-ui, sans-serif;
+
+  --fs-hero:    clamp(72px, 16vw, 234px);
+  --fs-h2:      clamp(28px, 4vw, 40px);
+  --fs-h3:      clamp(20px, 2.2vw, 26px);
+  --fs-lead:    clamp(15px, 1.4vw, 18px);
+  --fs-body:    16px;
+  --fs-small:   14px;
+  --fs-kicker:  12px;
+  --fs-eyebrow: 18px;
+
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 40px;
+  --sp-5: 64px;
+  --sp-6: 96px;
+  --sp-7: 140px;
+
+  --container: 1320px;
+  --gutter:    clamp(20px, 4vw, 56px);
+  --radius:    6px;
+
+  --ease:        cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur:         600ms;
+}
+
+/* â”€â”€ Reset (exact match to reference styles.css) â”€â”€ */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Lenis â€” prevent html height issues */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img    { max-width: 100%; display: block; }
+a      { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+h1,h2,h3,h4 { margin: 0; font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; }
+p  { margin: 0; }
+ul { list-style: none; padding: 0; margin: 0; }
+
+/* â”€â”€ Shared section head â”€â”€ */
+.section-head {
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  padding-top: var(--sp-7);
+  padding-bottom: var(--sp-5);
+  text-align: center;
+}
+.section-title {
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--color-title);
+  margin: 0;
+}
+.section-lead {
+  max-width: 640px;
+  margin: var(--sp-3) auto 0;
+  color: var(--color-ink);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+.kicker {
+  font-family: var(--font-sans);
+  font-size: var(--fs-kicker);
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  background: var(--color-ink);
+  color: #fff;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: .02em;
+  font-weight: 500;
+  transition: background .25s var(--ease), transform .25s var(--ease);
+  text-decoration: none;
+}
+.pill-btn:hover { background: var(--color-accent); transform: translateY(-1px); }
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   SCROLL REVEAL
+   Elements start invisible + shifted down.
+   IntersectionObserver adds .is-in â†’ they fade/slide up.
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+[data-anim] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 900ms var(--ease), transform 900ms var(--ease);
+}
+[data-anim].is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   STICKY HERO STACK
+   Hero is position:sticky; top:0; z-index:1  (set in Hero.css)
+   All sections after it must be z-index:2 + solid background
+   so they physically SLIDE OVER the pinned hero as you scroll.
+   This creates the exact Framer "sections crawl over hero" effect.
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+/* class names match exactly what each component JSX uses */
+.ticker-section,
+.dine-section,
+.experiences-section,
+.rooms-section,
+.offers-section,
+.reviews-section,
+.note-section,
+.faq-section,
+.site-footer {
+  position: relative;
+  z-index: 2;
+  background: var(--color-cream);
+}
+.reviews-section { background: var(--color-bg); }
+.note-section    { background: var(--color-bg); }
+.site-footer     { background: var(--color-accent); }
+
+/* â”€â”€ Responsive â”€â”€ */
+@media (max-width: 960px) {
+  :root { --sp-7: 96px; }
+}
+@media (max-width: 600px) {
+  :root { --sp-7: 64px; --sp-6: 48px; --gutter: 20px; }
+  .section-head { padding-top: var(--sp-6); padding-bottom: var(--sp-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+  [data-anim] { opacity: 1; transform: none; }
+}
+
+/* --- from D:\worksbot\Js Application\src\app\reserve\reserve.css --- */
+
+.reserve-page {
+  width: 100%;
+  background-color: var(--color-white);
+}
+
+/* Hero section â€” dark green background, massive serif RESERVE title */
+.reserve-hero {
+  background-color: var(--color-primary-green);
+  padding: 180px 0 100px 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.reserve-title {
+  font-family: var(--font-serif);
+  font-size: 15vw;
+  font-weight: 400;
+  line-height: 0.85;
+  color: #f2f2f2;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .reserve-hero {
+    padding: 140px 0 80px 0;
+  }
+  .reserve-title {
+    font-size: 20vw;
+  }
+}
+
+/* Form section â€” light #f2f2f2 background */
+.reserve-form-section {
+  background-color: var(--color-gray-lighter);
+  padding: 120px 0;
+}
+
+/* Header: "YOUR STAY STARTS HERE" */
+.reserve-form-header {
+  margin-bottom: 64px;
+}
+
+.reserve-form-header h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 400;
+  color: var(--color-text-dark);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.reserve-form-header p {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--color-gray-medium);
+}
+
+/* Form container */
+.reserve-form-container {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.reserve-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+
+/* Labels â€” Inter, 14px, dark text, weight 500 */
+.form-group label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  letter-spacing: 0.01em;
+}
+
+/* Inputs â€” white background, inset 1px black border (from Framer box-shadow analysis),
+   border-radius 11px, Inter 16px, text color #b3b3b3 placeholder */
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 16px 20px;
+  border: none;
+  border-radius: var(--radius-input);
+  background-color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-text-dark);
+  outline: none;
+  box-shadow: inset 0px 0px 0px 1px rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-group input::placeholder {
+  color: var(--color-gray-medium);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  box-shadow: inset 0px 0px 0px 1.5px var(--color-text-dark);
+}
+
+.form-group input[type="date"] {
+  color: var(--color-gray-medium);
+}
+
+.form-group input[type="date"]:valid {
+  color: var(--color-text-dark);
+}
+
+/* Select wrapper with chevron arrow */
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 6px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23b3b3b3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+}
+
+.form-group select {
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+/* Submit button â€” full-width, black background, pill shape, white Manrope text */
+.reserve-submit-btn {
+  width: 100%;
+  padding: 18px 32px;
+  margin-top: 8px;
+  background-color: var(--color-text-dark);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-manrope);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.reserve-submit-btn:hover {
+  background-color: var(--color-primary-green);
+}
+
+.reserve-submit-btn:active {
+  transform: scale(0.99);
+}
+
+/* --- from D:\worksbot\Js Application\src\components\About.css --- */
+
+.about {
+  background-color: var(--color-white);
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-content h2 {
+  font-size: 40px;
+  margin-bottom: 24px;
+  color: var(--color-primary-green);
+}
+
+.about-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--color-text-dark);
+  margin-bottom: 24px;
+}
+
+.about-content .btn {
+  align-self: flex-start;
+  margin-top: 16px;
+}
+
+/* --- from D:\worksbot\Js Application\src\components\FAQ.css --- */
+
+.faq-section {
+  background: var(--color-cream);
+  position: relative;
+  z-index: 2;
+}
+.faq-section .section-head {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.faq-list {
+  list-style: none;
+  padding: 0 var(--gutter) var(--sp-7);
+  margin: 0 auto;
+  max-width: var(--container);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--color-bg);
+  padding: 0 28px;
+}
+
+.faq-q {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 22px 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(17px, 1.5vw, 20px);
+  text-align: left;
+  color: var(--color-title);
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+.faq-q:hover { color: var(--color-accent); }
+
+/* The + rotates to Ã— when open */
+.faq-toggle {
+  font-size: 24px;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  color: var(--color-ink);
+  flex-shrink: 0;
+  transition: transform .35s var(--ease);
+  display: inline-block;
+}
+.faq-item.open .faq-toggle {
+  transform: rotate(45deg);
+}
+
+/* Answer â€” height controlled by inline style from JS */
+.faq-a {
+  overflow: hidden;
+  transition: max-height .45s var(--ease);
+}
+.faq-a p {
+  padding: 0 0 22px;
+  color: var(--color-ink-soft);
+  max-width: 680px;
+  font-size: var(--fs-lead);
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .faq-list  { padding-left: var(--gutter); padding-right: var(--gutter); }
+  .faq-item  { padding: 0 18px; }
+  .faq-q     { font-size: 16px; padding: 18px 0; gap: var(--sp-2); }
+  .faq-a p   { padding-bottom: 18px; font-size: 15px; }
+}
+
+/* --- from D:\worksbot\Js Application\src\components\Features.css --- */
+
+.experiences-section {
+  background: var(--color-cream);
+  position: relative;
+  z-index: 2;
+}
+
+.exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: var(--sp-7);
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* â”€â”€ Each row stacks sticky â”€â”€ */
+.exp-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 420px) 280px;
+  grid-template-areas: "label media copy";
+  align-items: center;
+  justify-content: space-between;
+  gap: 0;
+  background: var(--color-bg);
+  padding: clamp(20px, 2.5vw, 36px);
+  position: sticky;
+  box-shadow: 0 -10px 24px rgba(0,0,0,0.04);
+}
+/* Each row stacks 20px deeper than the previous */
+.exp-row:nth-child(1) { top: clamp(90px,  12vh, 130px); }
+.exp-row:nth-child(2) { top: clamp(110px, 14vh, 150px); }
+.exp-row:nth-child(3) { top: clamp(130px, 16vh, 170px); }
+.exp-row:nth-child(4) { top: clamp(150px, 18vh, 190px); }
+
+/* Override data-anim on exp-rows â€” they never fade, always visible */
+.exp-row[data-anim],
+.exp-row[data-anim].is-in { opacity: 1; transform: none; }
+
+.exp-label { grid-area: label; }
+.exp-media { grid-area: media; }
+.exp-copy  { grid-area: copy;  }
+
+.exp-label h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(22px, 1.9vw, 28px);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--color-title);
+  margin: 0;
+  line-height: 1;
+}
+
+.exp-copy {
+  color: var(--color-ink);
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Image â€” zooms slightly on hover */
+.exp-media {
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  width: 100%;
+}
+.exp-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+.exp-row:hover .exp-media img { transform: scale(1.04); }
+
+/* â”€â”€ Responsive â”€â”€ */
+@media (max-width: 960px) {
+  .exp-list { gap: clamp(60px, 10vh, 110px); }
+  .exp-row {
+    grid-template-columns: 140px 1fr;
+    grid-template-areas: "label copy" "media media";
+    gap: var(--sp-2) var(--sp-3);
+  }
+  .exp-row .exp-media { aspect-ratio: 16/9; }
+}
+@media (max-width: 600px) {
+  .exp-list { gap:0; }
+  .exp-row:nth-child(1) { top: 70px; }
+  .exp-row:nth-child(2) { top: 84px; }
+  .exp-row:nth-child(3) { top: 98px; }
+  .exp-row:nth-child(4) { top: 112px; }
+  .exp-row {
+    grid-template-columns: 1fr;
+    grid-template-areas: "media" "label" "copy";
+    gap: var(--sp-2);
+    padding: 18px;
+  }
+  .exp-label h3 { font-size: 22px; margin-top: 8px; }
+}
+
+/* --- from D:\worksbot\Js Application\src\components\Footer.css --- */
+
+.site-footer {
+  background: var(--color-accent);
+  color: var(--color-cream);
+  padding-top: var(--sp-7);
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--sp-5);
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-areas:
+    "tagline links1 links2"
+    "tagline contact contact";
+  column-gap: var(--sp-5);
+  row-gap: var(--sp-5);
+  align-items: start;
+}
+
+.footer-tagline {
+  grid-area: tagline;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(20px, 1.7vw, 26px);
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #fff;
+  max-width: 22ch;
+}
+
+/* Links columns */
+.footer-links    { display: contents; }
+.footer-col.primary   { grid-area: links1; }
+.footer-col.secondary { grid-area: links2; }
+.footer-col ul   { list-style: none; padding: 0; margin: 0; }
+.footer-col li   { margin: 12px 0; }
+.footer-col a    { color: #fff; font-size: 14px; transition: opacity .2s; }
+.footer-col a:hover { opacity: .6; }
+
+/* Contact */
+.footer-contact {
+  grid-area: contact;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,.7);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color .2s;
+}
+.contact-item:hover { color: #fff; }
+.contact-item svg   { flex-shrink: 0; }
+
+/* Giant SVG wordmark */
+.footer-mark {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--sp-4) 0 0;
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: #fff;
+}
+
+.footer-bottom {
+  padding: var(--sp-3) var(--gutter) var(--sp-4);
+  opacity: .55;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* â”€â”€ Responsive â”€â”€ */
+@media (max-width: 960px) {
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "tagline tagline"
+      "links1 links2"
+      "contact contact";
+  }
+}
+@media (max-width: 600px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    grid-template-areas: "tagline" "links1" "links2" "contact";
+    gap: var(--sp-3);
+    padding-bottom: var(--sp-4);
+  }
+  .footer-tagline { font-size: 18px; max-width: none; }
+}
+
+/* --- from D:\worksbot\Js Application\src\components\Gallery.css --- */
+
+.gallery {
+  background-color: var(--color-white);
+}
+
+.gallery-header {
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.gallery-header h2 {
+  font-size: 40px;
+  color: var(--color-primary-green);
+  margin-bottom: 16px;
+}
+
+.gallery-header p {
+  color: var(--color-text-dark);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  height: 350px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+/* --- from D:\worksbot\Js Application\src\components\Hero.css --- */
+
+/* â”€â”€ Hero â€” sticky so sections slide OVER it â”€â”€ */
+.hero {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 640px;
+  color: #fff;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Background image with CSS scale-down animation */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  animation: heroScale 12s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes heroScale {
+  to { transform: scale(1); }
+}
+
+/* Gradient overlay */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.18) 0%,
+    rgba(0,0,0,0)   30%,
+    rgba(0,0,0,.35) 100%
+  );
+}
+
+/* Content anchored to bottom */
+.hero-foot {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: clamp(60px, 8vh, 110px);
+  z-index: 3;
+  width: 100%;
+  padding: 0;
+}
+
+.hero-tag-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 var(--gutter);
+  margin-bottom: clamp(24px, 3vw, 56px);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: -0.04em;
+  line-height: 1.4;
+  margin: 0;
+  white-space: nowrap;
+}
+.eyebrow.right { text-align: right; }
+
+/* SVG wordmark fills full width */
+.brand-title {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  font-size: 0;
+  line-height: 0;
+}
+.brand-title svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  .hero-foot       { bottom: 72px; }
+  .hero-tag-row    { gap: var(--sp-2); margin-bottom: var(--sp-2); }
+  .eyebrow         { white-space: normal; font-size: 13px; max-width: 18ch; letter-spacing: -0.02em; }
+  .brand-title     { padding: 0 16px; }
+}
+
+/* --- from D:\worksbot\Js Application\src\components\Letter.css --- */
+
+/* Background section (matches framer-4m82ar) */
+.note-section {
+  padding: clamp(60px, 10vw, 120px) 20px;
+  background: #EBEBEB; /* Or var(--color-bg) to match the page background outside the letter */
+  display: flex;
+  justify-content: center;
+}
+
+/* The actual letter paper (matches framer-hnckii Wrapper) */
+.note-wrapper {
+  width: 100%;
+  max-width: 980px;
+  background: #FFFFFF; /* The white color of the paper itself */
+  border-top: 1px solid rgba(0, 0, 0, 0.1); /* The faint lines on the top/bottom */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding: clamp(40px, 8vw, 80px);
+  position: relative;
+  /* Prevent scrolling glitches with 3D elements inside */
+  transform-style: preserve-3d; 
+}
+
+/* Top text formatting */
+.note-first-part {
+  position: relative;
+  z-index: 2;
+}
+
+.note-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* This centers the image and text horizontally */
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.note-mark {
+  width: 100px; /* Makes the image nice and small. Adjust this number if you need it slightly bigger (e.g., 80px) */
+  height: auto;
+  margin-bottom: 24px;
+  object-fit: contain; /* Ensures the image doesn't stretch */
+}
+
+.note-head h2 {
+  font-family: var(--font-serif, serif);
+  font-size: 24px;
+  color: #222222; /* From the Framer token */
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.note-body-text p {
+  font-family: var(--font-sans, sans-serif);
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.6;
+  color: #222222;
+  margin-bottom: 24px;
+}
+
+.note-body-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* The space between the paragraphs and the signature */
+.note-hinge-spacer {
+  height: 40px; 
+}
+
+/* The 3D folding signature part */
+.note-second-part {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* Matches justify-content: flex-end from HTML */
+  position: relative;
+  z-index: 3;
+}
+
+.signature-content {
+  text-align: right;
+}
+
+.script-sign {
+  font-family: 'Brush Script MT', cursive; /* Use your script font here */
+  font-size: clamp(32px, 4vw, 48px);
+  color: #000000;
+  margin: 0 0 10px 0;
+  transform: rotate(-4deg);
+}
+
+.signature {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 14px;
+  color: rgba(0,0,0,0.6);
+  margin: 0;
+}
+
+/* --- from D:\worksbot\Js Application\src\components\Marquee.css --- */
+
+/* â”€â”€ Ticker â”€â”€ */
+.ticker-section {
+  background: var(--color-cream);
+  color: var(--color-title);
+  padding: 28px 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  width: max-content;
+  /* moves by -50% = one full set, then snaps â€” seamless loop */
+  animation: tickerScroll 30s linear infinite;
+  will-change: transform;
+}
+.ticker-section:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Offer item */
+.ticker-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: inherit;
+  gap: 4px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.ticker-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 22px;
+  letter-spacing: .03em;
+  line-height: 1.1;
+}
+.ticker-sub {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--color-ink);
+  letter-spacing: 0;
+}
+
+/* Logo item */
+.ticker-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 26px;
+  letter-spacing: -.01em;
+  color: var(--color-title);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .ticker-section  { padding: 18px 0; }
+  .ticker-track    { gap: 48px; animation-duration: 28s; }
+  .ticker-title    { font-size: 18px; }
+  .ticker-sub      { font-size: 12px; }
+  .ticker-logo     { font-size: 20px; }
+}
+
+/* --- from D:\worksbot\Js Application\src\components\MenuOverlay.css --- */
+
+/* Menu overlay â€” dark green glass, full-screen */
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  background-color: rgba(28, 61, 45, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-header {
+  padding: 28px 0;
+  width: 100%;
+}
+
+.menu-logo-icon {
+  filter: invert(1);
+}
+
+.menu-logo-text {
+  color: var(--color-white);
+}
+
+/* Buttons in menu â€” white pill, 30px radius */
+.menu-reserve-btn,
+.menu-close-btn {
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--color-black);
+}
+
+.menu-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu-nav-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Nav links â€” Libre Baskerville, white, large uppercase */
+.menu-link {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 400;
+  color: var(--color-white);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  transition: opacity 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .menu-link {
+    font-size: 60px;
+  }
+}
+
+.menu-link:hover {
+  opacity: 0.6;
+}
+
+.menu-footer {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  opacity: 0.15;
+}
+
+/* Massive watermark â€” Libre Baskerville, white, 20vw */
+.menu-logo-massive {
+  font-family: var(--font-serif);
+  font-size: 20vw;
+  line-height: 0.78;
+  color: var(--color-white);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: -2vw;
+}
+
+/* --- from D:\worksbot\Js Application\src\components\Navbar.css --- */
+
+.site-header {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50; /* Ensures it stays above page content (menu is z-index 60) */
+  
+  /* Required for height calculation so translateY(-100%) works */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 20px 40px; /* Adjust padding to match your design */
+  
+  /* Smooth transition for sliding and background color */
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              background-color 0.3s ease;
+}
+
+
+.site-header.scrolled {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--color-ink);
+}
+
+/* This physically moves the navbar off the screen */
+.site-header.hidden {
+  transform: translateY(-100%);
+  /* Optional: removes box-shadow if you have one so it doesn't peek out */
+  box-shadow: none; 
+}
+
+/* Brand */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-icon { width: 28px; height: 28px; flex-shrink: 0; }
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  letter-spacing: -.01em;
+}
+
+/* Nav */
+.site-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.icon-btn {
+  width: 42px; height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: background .25s var(--ease), color .25s var(--ease);
+}
+.icon-btn:hover { background: currentColor; color: var(--color-bg); }
+.icon-btn:hover svg { color: var(--color-bg); }
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 22px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: .04em;
+  transition: background .25s var(--ease), color .25s var(--ease);
+}
+.menu-btn:hover { background: currentColor; color: var(--color-bg); }
+
+/* â”€â”€ Full-screen Menu Panel â€” slides DOWN from top â”€â”€ */
+.menu-panel {
+  position: fixed;
+  inset: 0;
+  background: var(--color-ink);
+  color:;
+  z-index: 60;
+  transform: translateY(-100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform .55s var(--ease), visibility 0s linear .55s;
+}
+.menu-panel.open {
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform .55s var(--ease), visibility 0s linear 0s;
+}
+
+.menu-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gutter);
+  position: relative;
+}
+
+.menu-close {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  font-size: 28px;
+  color: #fff;
+  opacity: 0.6;
+  transition: opacity .2s;
+  line-height: 1;
+}
+.menu-close:hover { opacity: 1; }
+
+.menu-inner ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+}
+.menu-inner li { margin: 14px 0; }
+.menu-inner a {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 6vw, 64px);
+  color: #fff;
+  text-decoration: none;
+  transition: opacity .25s;
+  display: inline-block;
+}
+.menu-inner a:hover { opacity: .6; }
+.menu-inner .reserve { font-style: italic; }
+
+@media (max-width: 600px) {
+  .site-header { padding: 14px var(--gutter); }
+  .icon-btn { width: 38px; height: 38px; }
+  .menu-btn { padding: 9px 18px; font-size: 12px; }
+}
+
+/* --- from D:\worksbot\Js Application\src\components\Offers.css --- */
+
+.offers-section {
+  background: var(--color-cream);
+  position: relative;
+  z-index: 2;
+}
+.offers-section .section-head {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.offers-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: 0 var(--gutter) var(--sp-7);
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+/* â”€â”€ Row: text left, image right â”€â”€ */
+.offer-row {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  align-items: stretch;
+  background: var(--color-bg);
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.offer-body {
+  padding: clamp(28px, 3vw, 48px);
+  display: flex;
+  flex-direction: column;
+}
+.offer-body h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(22px, 2vw, 28px);
+  letter-spacing: -0.02em;
+  color: var(--color-title);
+  text-transform: uppercase;
+  margin-bottom: var(--sp-2);
+  line-height: 1.2;
+}
+.offer-body p {
+  color: var(--color-ink);
+  margin-bottom: 0;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  max-width: 36ch;
+}
+.offer-body .pill-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  padding-top: var(--sp-1);
+}
+
+.offer-media {
+  overflow: hidden;
+  min-height: 100%;
+}
+.offer-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+.offer-row:hover .offer-media img { transform: scale(1.04); }
+
+/* â”€â”€ Responsive â”€â”€ */
+@media (max-width: 960px) {
+  .offer-row {
+    grid-template-columns: 1fr;
+    grid-template-areas: "media" "body";
+    min-height: 0;
+  }
+  .offer-body  { grid-area: body; padding: clamp(28px, 5vw, 40px); }
+  .offer-media { grid-area: media; aspect-ratio: 16/9; min-height: 0; }
+}
+@media (max-width: 600px) {
+  .offers-list         { gap: 18px; }
+  .offer-body          { padding: 26px 24px 28px; gap: 14px; }
+  .offer-body h3       { font-size: 22px; margin-bottom: 0; }
+  .offer-body p        { font-size: 14px; max-width: none; }
+  .offer-body .pill-btn { padding-top: 4px; }
+}
+
+/* --- from D:\worksbot\Js Application\src\components\Reviews.css --- */
+
+.reviews-section {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  position: relative;
+  z-index: 2;
+}
+.reviews-section .section-title { color: var(--color-title); }
+.reviews-section .section-lead  { color: var(--color-ink-soft); }
+
+.review-stage {
+  text-align: center;
+  padding-bottom: var(--sp-7);
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.review-quote {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  max-width: 920px;
+  margin: 0 auto var(--sp-4);
+  color: var(--color-title);
+  transition: opacity .4s var(--ease);
+}
+.review-quote.fading { opacity: 0; }
+
+.review-cite {
+  display: block;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: .7;
+  margin-bottom: var(--sp-4);
+  color: var(--color-ink-soft);
+  transition: opacity .4s var(--ease);
+}
+.review-cite.fading { opacity: 0; }
+
+.review-dots {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0,0,0,.18);
+  transition: background .25s, transform .25s;
+  flex: 0 0 10px;
+  cursor: pointer;
+}
+.dot.active {
+  background: var(--color-accent);
+  transform: scale(1.3);
+}
+
+@media (max-width: 600px) {
+  .review-quote { font-size: 18px; }
+}
+
+/* --- from D:\worksbot\Js Application\src\components\Rooms.css --- */
+
+.rooms-section {
+  background: var(--color-cream);
+  position: relative;
+  z-index: 2;
+}
+.rooms-section .section-head {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+  padding: 0 var(--gutter) var(--sp-7);
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+/* â”€â”€ Card â”€â”€ */
+.room-card {
+  position: relative;
+  background: var(--color-bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 580px;
+  cursor: pointer;
+}
+
+/* Image â€” shrinks width to 60% on hover */
+.room-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  flex-shrink: 0;
+  align-self: center;
+  overflow: hidden;
+  transition: width .55s var(--ease);
+  will-change: width;
+}
+.room-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+.room-card:hover .room-media       { width: 60%; }
+.room-card:hover .room-media img   { transform: scale(1.04); }
+
+/* Body */
+.room-body {
+  flex: 1 1 auto;
+  padding: 28px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.room-body h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(22px, 2.2vw, 30px);
+  letter-spacing: -0.02em;
+  color: var(--color-title);
+  margin-bottom: 12px;
+}
+.room-desc {
+  color: var(--color-ink);
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 52ch;
+  margin-bottom: 0;
+}
+
+/* Specs + price â€” hidden until hover */
+.room-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: 0;
+  transition: max-height .55s var(--ease), opacity .35s var(--ease), margin-top .55s var(--ease);
+}
+.room-card:hover .room-reveal {
+  max-height: 220px;
+  opacity: 1;
+  margin-top: 22px;
+}
+.room-specs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+}
+.spec {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.room-price {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3vw, 40px);
+  color: var(--color-title);
+  letter-spacing: -0.02em;
+}
+.room-price .amt { font-weight: 400; }
+.room-price em {
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--color-ink-soft);
+  margin-left: 2px;
+}
+
+/* â”€â”€ Responsive â”€â”€ */
+@media (max-width: 960px) {
+  .rooms-grid { grid-template-columns: 1fr; }
+  .room-card  { height: auto; }
+  .room-media { align-self: stretch; }
+  .room-card:hover .room-media { width: 100%; }
+  .room-reveal { max-height: 220px; opacity: 1; margin-top: 22px; }
+}
+@media (max-width: 600px) {
+  .rooms-grid { gap: var(--sp-2); }
+  .room-body  { padding: 20px 18px 24px; }
+  .room-specs { gap: 14px; font-size: 13px; }
+}
+
+/* --- from D:\worksbot\Js Application\src\components\WineDine.css --- */
+
+/* â”€â”€ Dine Section â”€â”€ */
+.dine-section {
+  background: var(--color-cream);
+  position: relative;
+  z-index: 2;
+}
+
+.dine-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+  padding: 0 var(--gutter) var(--sp-7);
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+/* â”€â”€ Card â”€â”€ */
+.dine-card {
+  position: relative;
+  background: var(--color-bg);
+  overflow: hidden;
+  aspect-ratio: 1 / 1.05;
+  cursor: pointer;
+}
+
+/* Image container â€” shrinks to 46% width on hover (exact reference behaviour) */
+.dine-media {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  overflow: hidden;
+  transform-origin: 50% 38%;
+  transition: transform .9s var(--ease);
+  will-change: transform;
+}
+.dine-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+/* Hover: image shrinks to 46% size */
+.dine-card:hover .dine-media {
+  transform: scale(0.46);
+}
+.dine-card:hover .dine-meta   { color: var(--color-title); }
+.dine-card:hover .dine-meta h3 { color: var(--color-ink); opacity: 1; }
+
+/* Label */
+.dine-meta {
+  position: absolute;
+  left: 36px;
+  bottom: 28px;
+  color: #fff;
+  text-align: left;
+  transition: color .5s var(--ease);
+  z-index: 2;
+}
+.dine-meta .kicker {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.4vw, 34px);
+  letter-spacing: -0.01em;
+  color: inherit;
+  text-transform: uppercase;
+  font-weight: 400;
+  display: block;
+  line-height: 1.1;
+}
+.dine-meta h3 {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  color: inherit;
+  opacity: .9;
+  margin-top: 6px;
+  line-height: 1;
+}
+
+/* â”€â”€ Responsive â”€â”€ */
+@media (max-width: 960px) {
+  .dine-grid { grid-template-columns: 1fr; }
+  .dine-card:hover .dine-media { transform: none; }
+  .dine-meta { left: 22px; bottom: 22px; }
+}
+@media (max-width: 600px) {
+  .dine-grid  { gap: var(--sp-2); }
+  .dine-card  { aspect-ratio: 4/5; }
+  .dine-meta  { left: 18px; bottom: 18px; }
+}

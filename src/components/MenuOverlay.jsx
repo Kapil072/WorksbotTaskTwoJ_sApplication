@@ -3,7 +3,6 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from "next/link";
-import './MenuOverlay.css';
 
 const MenuOverlay = ({ isOpen, onClose }) => {
   // Prevent body scrolling when menu is open
