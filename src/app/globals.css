@@ -29,7 +29,7 @@
   --fs-body:    16px;
   --fs-small:   14px;
   --fs-kicker:  12px;
-  --fs-eyebrow: 18px;
+  --fs-eyebrow: 14px;
 
   --sp-1: 8px;
   --sp-2: 16px;
@@ -341,7 +341,10 @@ ul { list-style: none; padding: 0; margin: 0; }
   transform: translateY(-50%);
   width: 10px;
   height: 6px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23b3b3b3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+  /*background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23b3b3b3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+  */
+  background-image: url("D:\worksbot\Js Application\public\images\image3.png");
+  
   background-repeat: no-repeat;
   background-size: contain;
   pointer-events: none;
@@ -508,8 +511,8 @@ ul { list-style: none; padding: 0; margin: 0; }
   padding-bottom: var(--sp-7);
   max-width: var(--container);
   margin: 0 auto;
-  padding-left: var(--gutter);
-  padding-right: var(--gutter);
+  padding-left: calc(var(--gutter) + 12px);
+  padding-right: calc(var(--gutter) + 12px);
 }
 
 /* â”€â”€ Each row stacks sticky â”€â”€ */
@@ -796,7 +799,7 @@ ul { list-style: none; padding: 0; margin: 0; }
 .hero-foot {
   position: absolute;
   left: 0; right: 0;
-  bottom: clamp(60px, 8vh, 110px);
+  bottom: clamp(35px, 7vh, 90px);
   z-index: 3;
   width: 100%;
   padding: 0;
@@ -807,7 +810,7 @@ ul { list-style: none; padding: 0; margin: 0; }
   justify-content: space-between;
   align-items: flex-end;
   padding: 0 var(--gutter);
-  margin-bottom: clamp(24px, 3vw, 56px);
+  margin-bottom: clamp(1px, 1.5vw, 24px);
 }
 
 .eyebrow {
@@ -818,6 +821,7 @@ ul { list-style: none; padding: 0; margin: 0; }
   line-height: 1.4;
   margin: 0;
   white-space: nowrap;
+  color: inherit; /* match the HOTELLIA wordmark color */
 }
 .eyebrow.right { text-align: right; }
 
@@ -826,7 +830,7 @@ ul { list-style: none; padding: 0; margin: 0; }
   display: block;
   width: 100%;
   margin: 0;
-  padding: 0;
+  padding: 0 ;
   color: #fff;
   font-size: 0;
   line-height: 0;
@@ -849,7 +853,7 @@ ul { list-style: none; padding: 0; margin: 0; }
 /* Background section (matches framer-4m82ar) */
 .note-section {
   padding: clamp(60px, 10vw, 120px) 20px;
-  background: #EBEBEB; /* Or var(--color-bg) to match the page background outside the letter */
+  background: var(--color-cream); /* Or var(--color-cream) to match the page background outside the letter */
   display: flex;
   justify-content: center;
 }
@@ -960,7 +964,7 @@ ul { list-style: none; padding: 0; margin: 0; }
   gap: 80px;
   width: max-content;
   /* moves by -50% = one full set, then snaps â€” seamless loop */
-  animation: tickerScroll 30s linear infinite;
+  animation: tickerScroll 36s linear infinite;
   will-change: transform;
 }
 .ticker-section:hover .ticker-track {
@@ -1014,7 +1018,7 @@ ul { list-style: none; padding: 0; margin: 0; }
 
 @media (max-width: 600px) {
   .ticker-section  { padding: 18px 0; }
-  .ticker-track    { gap: 48px; animation-duration: 28s; }
+  .ticker-track    { gap: 48px; animation-duration: 34s; }
   .ticker-title    { font-size: 18px; }
   .ticker-sub      { font-size: 12px; }
   .ticker-logo     { font-size: 20px; }
@@ -1030,9 +1034,9 @@ ul { list-style: none; padding: 0; margin: 0; }
   width: 100vw;
   height: 100vh;
   z-index: 9999;
-  background-color: rgba(28, 61, 45, 0.95);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background-color: rgba(28, 61, 45, 0.40);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   display: flex;
   flex-direction: column;
 }
@@ -1068,20 +1072,20 @@ ul { list-style: none; padding: 0; margin: 0; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
 }
 
 /* Nav links â€” Libre Baskerville, white, large uppercase */
 .menu-link {
   font-family: var(--font-serif);
-  font-size: 40px;
+  font-size: clamp(28px, 4.5vw, 48px);
   font-weight: 400;
   color: var(--color-white);
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: -0.01em;
-  line-height: 1.1;
-  transition: opacity 0.25s ease;
+  line-height: 1.05;
+  transition: opacity 0.2s ease;
 }
 
 @media (min-width: 768px) {
@@ -1127,26 +1131,29 @@ ul { list-style: none; padding: 0; margin: 0; }
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
-  padding: 20px 40px; /* Adjust padding to match your design */
+  padding: 20px 10; /* remove horizontal margin so header is full-width */
   
   /* Smooth transition for sliding and background color */
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
-              background-color 0.3s ease;
+  transition: transform 3s cubic-bezier(0.16, 1, 0.3, 1), 
+              background-color 0.3s ease, opacity 0.25s ease;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 
 .site-header.scrolled {
-  background: rgba(255,255,255,0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: transparent;
+  /* keep text color change but no white background */
   color: var(--color-ink);
 }
 
 /* This physically moves the navbar off the screen */
-.site-header.hidden {
-  transform: translateY(-100%);
+.site-header.is-hidden {
+  transform: translateY(calc(-100% - 12px));
   /* Optional: removes box-shadow if you have one so it doesn't peek out */
   box-shadow: none; 
+  /* keep pointer-events active so transition doesn't get interrupted */
 }
 
 /* Brand */
@@ -1295,7 +1302,7 @@ ul { list-style: none; padding: 0; margin: 0; }
 .offer-body h3 {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: clamp(20px, 1.9vw, 26px);
   letter-spacing: -0.02em;
   color: var(--color-title);
   text-transform: uppercase;
@@ -1305,7 +1312,7 @@ ul { list-style: none; padding: 0; margin: 0; }
 .offer-body p {
   color: var(--color-ink);
   margin-bottom: 0;
-  font-size: var(--fs-lead);
+  font-size: 15px;
   line-height: 1.55;
   max-width: 36ch;
 }
@@ -1345,26 +1352,25 @@ ul { list-style: none; padding: 0; margin: 0; }
   .offer-body .pill-btn { padding-top: 4px; }
 }
 
-/* --- from D:\worksbot\Js Application\src\components\Reviews.css --- */
 
 .reviews-section {
-  background: var(--color-bg);
-  color: var(--color-ink);
-  border-top: 1px solid var(--color-line);
-  border-bottom: 1px solid var(--color-line);
+
+  background: var(--color-cream);
   position: relative;
   z-index: 2;
+  padding: var(--sp-7) 0;
 }
 .reviews-section .section-title { color: var(--color-title); }
 .reviews-section .section-lead  { color: var(--color-ink-soft); }
 
 .review-stage {
   text-align: center;
-  padding-bottom: var(--sp-7);
-  max-width: var(--container);
+  padding: var(--sp-7) var(--gutter) clamp(42px, 4vw, 70px);
+  max-width: calc(var(--container) - 2 * var(--gutter));
   margin: 0 auto;
-  padding-left: var(--gutter);
-  padding-right: var(--gutter);
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .review-quote {
@@ -1437,7 +1443,7 @@ ul { list-style: none; padding: 0; margin: 0; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--sp-3);
-  padding: 0 var(--gutter) var(--sp-7);
+  padding: 0 calc(var(--gutter) + 12px) var(--sp-7);
   max-width: var(--container);
   margin: 0 auto;
 }
@@ -1461,14 +1467,14 @@ ul { list-style: none; padding: 0; margin: 0; }
   flex-shrink: 0;
   align-self: center;
   overflow: hidden;
-  transition: width .55s var(--ease);
+  transition: width 3s var(--ease);
   will-change: width;
 }
 .room-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1.2s var(--ease);
+  transition: transform 4s var(--ease);
 }
 .room-card:hover .room-media       { width: 60%; }
 .room-card:hover .room-media img   { transform: scale(1.04); }
@@ -1571,7 +1577,7 @@ ul { list-style: none; padding: 0; margin: 0; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--sp-3);
-  padding: 0 var(--gutter) var(--sp-7);
+  padding: 0 calc(var(--gutter) + 12px) var(--sp-7);
   max-width: var(--container);
   margin: 0 auto;
 }
@@ -1591,14 +1597,14 @@ ul { list-style: none; padding: 0; margin: 0; }
   top: 0; right: 0; bottom: 0; left: 0;
   overflow: hidden;
   transform-origin: 50% 38%;
-  transition: transform .9s var(--ease);
+  transition: transform 3s var(--ease);
   will-change: transform;
 }
 .dine-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1.2s var(--ease);
+  transition: transform 4s var(--ease);
 }
 
 /* Hover: image shrinks to 46% size */

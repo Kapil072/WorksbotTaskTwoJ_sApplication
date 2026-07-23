@@ -51,15 +51,36 @@ export default function Home() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
     );
     document.querySelectorAll('[data-anim]').forEach((el) => io.observe(el));
 
-    /* ── 3. Navbar scrolled state — same as reference ── */
+    /* ── 3. Navbar show/hide — hide on scroll-down, show on scroll-up ── */
     const header = document.getElementById('siteHeader');
+    let lastY = window.scrollY || 0;
+
     const onScroll = () => {
-      if (header) header.classList.toggle('scrolled', window.scrollY > 40);
+      if (!header) return;
+      const y = window.scrollY || 0;
+
+      if (y <= 40) {
+        // At top: transparent, visible
+        header.classList.remove('scrolled');
+        header.classList.remove('is-hidden');
+      } else {
+        if (y > lastY && y > 80) {
+          // scrolling down -> hide header
+          header.classList.add('is-hidden');
+        } else if (y < lastY) {
+          // scrolling up -> reveal header and apply scrolled style
+          header.classList.remove('is-hidden');
+          header.classList.add('scrolled');
+        }
+      }
+
+      lastY = y;
     };
+
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
