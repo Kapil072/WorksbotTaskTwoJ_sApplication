@@ -1217,7 +1217,7 @@ ul { list-style: none; padding: 0; margin: 0; }
   position: fixed;
   inset: 0;
   background: var(--color-ink);
-  color:;
+  color: var(--color-white);
   z-index: 60;
   transform: translateY(-100%);
   visibility: hidden;
@@ -1292,7 +1292,7 @@ ul { list-style: none; padding: 0; margin: 0; }
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
-  padding: 0 var(--gutter) clamp(32px, 4vw, 48px);
+  padding: 0 var(--gutter) clamp(20px, 3vw, 32px);
   max-width: var(--container);
   margin: 0 auto;
 }
@@ -1455,7 +1455,7 @@ ul { list-style: none; padding: 0; margin: 0; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--sp-3);
-  padding: 0 calc(var(--gutter) + 12px) var(--sp-7);
+  padding: 0 calc(var(--gutter) + 12px) clamp(20px, 3vw, 32px);
   max-width: var(--container);
   margin: 0 auto;
 }
@@ -1589,7 +1589,7 @@ ul { list-style: none; padding: 0; margin: 0; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--sp-3);
-  padding: 0 calc(var(--gutter) + 12px) var(--sp-7);
+  padding: 0 calc(var(--gutter) + 12px) clamp(24px, 3vw, 40px);
   max-width: var(--container);
   margin: 0 auto;
 }
