@@ -64,32 +64,51 @@ export default function Navbar() {
       </header>
 
       <div
-        className={`fixed inset-0 z-50 bg-slate-950/55 text-white backdrop-blur-xl transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${open ? 'translate-y-0' : '-translate-y-full pointer-events-none'}`}
+        className={`fixed inset-0 z-50 bg-[#1d3d2b]/80 text-white backdrop-blur-xl transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${open ? 'translate-y-0' : '-translate-y-full pointer-events-none'}`}
         id="menuPanel"
         aria-hidden={!open}
       >
-        <div className="relative flex h-full w-full items-center justify-center p-8">
-          <button
-            className="absolute right-7 top-6 text-3xl text-white/80 transition hover:text-white"
-            onClick={close}
-            aria-label="Close menu"
-          >
-            ✕
-          </button>
+        <div className="relative flex h-full w-full flex-col overflow-hidden px-5 py-5 sm:px-7 lg:px-8">
+          <div className="flex items-center justify-between">
+            <a href="#hero" className="inline-flex items-center" aria-label="Hotellia home" onClick={close}>
+              <img src={BRAND.logo} alt={BRAND.alt} className="h-6 w-auto object-contain" />
+            </a>
+            <button
+              className="text-2xl text-white/80 transition hover:text-white"
+              onClick={close}
+              aria-label="Close menu"
+            >
+              ✕
+            </button>
+          </div>
 
-          <ul className="space-y-4 text-center">
-            {LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className={`block font-serif text-[clamp(32px,6vw,64px)] transition hover:opacity-60 ${link.italic ? 'italic' : ''}`}
-                  onClick={close}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-1 items-center justify-center py-10">
+            <div className="w-full max-w-2xl">
+              <ul className="space-y-2 text-center sm:space-y-3">
+                {LINKS.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      className={`block font-serif text-[clamp(20px,3vw,32px)] leading-[1.1] tracking-[0.01em] text-white/90 transition hover:text-white ${link.italic ? 'italic' : ''}`}
+                      onClick={close}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-end">
+            <a
+              href="#reserve"
+              onClick={close}
+              className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/90 transition hover:bg-white/20"
+            >
+              Dining
+            </a>
+          </div>
         </div>
       </div>
     </>

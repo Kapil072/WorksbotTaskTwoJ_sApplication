@@ -64,7 +64,7 @@ export default function Footer() {
       <svg
         className="footer-mark"
         viewBox="0 0 1700 280"
-        preserveAspectRatio="xMidYEnd meet"
+        preserveAspectRatio="xMidYMid meet"
         aria-label="HOTELLIA"
       >
         <text

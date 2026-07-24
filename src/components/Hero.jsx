@@ -11,7 +11,8 @@ export default function Hero() {
   return (
     <section id="hero" className="hero">
       <div className="hero-bg">
-        <img src={backgroundImage} alt="The hotel main view" />
+        <img src={backgroundImage} alt="The hotel main view" loading="eager" decoding="async" />
+        <div className="hero-overlay" aria-hidden="true" />
       </div>
       <div className="hero-foot">
         <div className="hero-tag-row">
@@ -19,11 +20,10 @@ export default function Hero() {
           <p className="eyebrow right">{tagline}</p>
         </div>
         <h1 className="brand-title" aria-label="HOTELLIA">
-          <svg viewBox="0 0 1700 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <svg viewBox="0 85 1700 245" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
             <text
               x="850"
               y="320"
-  
               textAnchor="middle"
               fontFamily="'Libre Baskerville', Georgia, serif"
               fontSize="340"
